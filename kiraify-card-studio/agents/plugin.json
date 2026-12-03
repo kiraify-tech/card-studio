@@ -1,0 +1,22 @@
+{
+  "name": "kiraify-card-studio",
+  "version": "2.4.0",
+  "description": "Create and reconstruct editable Kiraify business cards with JSON, image-generation workflows, and bundled PNG rendering.",
+  "author": {
+    "name": "Kiraify"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "developerName": "Kiraify",
+    "displayName": "Kiraify 名片工作室",
+    "shortDescription": "名片设计、图片复刻、可编辑 JSON 与双面预览",
+    "longDescription": "用 10 套语法组合人物、文字与装饰，包含 Neo-Y2K、Digital Maximalism、Cybercore 和 Acid Graphics。支持参考图复刻与扫码验证，输出可编辑 JSON、双面 PNG 和排版诊断。",
+    "category": "Creativity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "brandColor": "#163F36",
+    "defaultPrompt": [
+      "根据我的描述全新制作名片，输出可编辑 JSON 和正反面图片。",
+      "复刻我上传的名片图片，将文字和布局做成可编辑 JSON。"
+    ]
+  }
+}
