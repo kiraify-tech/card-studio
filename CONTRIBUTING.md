@@ -24,7 +24,7 @@ python3 -m venv .venv
 .venv/bin/python kiraify-card-studio/scripts/card_studio.py render path/to/design.json --out output --strict
 ```
 
-设计使用绑定字段时，渲染时加上 `--profile path/to/profile.json`。请在 Pull Request 里说明如何验证，以及使用了哪些外部素材。本仓库的新增原创贡献按 [MIT](LICENSE) 授权。第三方素材保持其原有许可。
+设计使用绑定字段时，渲染时加上 `--profile path/to/profile.json`。请在 Pull Request 里说明如何验证，以及使用了哪些外部素材。本仓库的新增原创贡献按 [Apache-2.0](LICENSE) 授权。第三方素材保持其原有许可。
 
 ## 从源码打包
 

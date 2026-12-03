@@ -1,6 +1,6 @@
 # Third-party notices
 
-The following bundled components retain their own licenses. They are excluded from the repository's MIT license.
+The following bundled components retain their own licenses. They are excluded from the repository's Apache-2.0 license.
 
 | Component | License and notice |
 | --- | --- |

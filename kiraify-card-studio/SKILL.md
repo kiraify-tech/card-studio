@@ -1,6 +1,7 @@
 ---
 name: kiraify-card-studio
 description: 免费制作、复刻和修改可编辑的 Kiraify 双面名片。支持 Neo-Y2K、Digital Maximalism、Cybercore 和 Acid Graphics 等设计语法，输出 json_card_v1、PNG 和排版诊断。连接 Kiraify 后可提交名片导入草稿。
+license: Apache-2.0
 ---
 
 # Kiraify 名片工作室

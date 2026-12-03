@@ -1,25 +1,35 @@
 # Kiraify Card Studio
 
-绮迹名片工作室是 Kiraify Tech 的开源制卡 Skill。用文案、素材或参考图制作可编辑的双面名片，导出 `json_card_v1` 和正反面 PNG。**本地制作、预览和下载无需登录绮迹。**
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Kiraify Card Studio is an open-source skill for creating editable, two-sided business cards. Export JSON and PNG locally without a Kiraify account.
+Kiraify Card Studio is an open-source Agent Skill from Kiraify Tech. Design, recreate, and edit two-sided business cards from a brief, assets, or a reference image. Export editable `json_card_v1` and PNGs for both sides. **Local design, preview, and export work without a Kiraify account.**
 
-[下载 Skill ZIP](https://github.com/kiraify-tech/card-studio/releases/latest/download/kiraify-card-studio-skill.zip) · [查看 Skill 源码](kiraify-card-studio/) · [贡献指南](CONTRIBUTING.md) · [参与共创讨论](https://github.com/kiraify-tech/card-studio/discussions)
+[Download the Skill ZIP](https://github.com/kiraify-tech/card-studio/releases/latest/download/kiraify-card-studio-skill.zip) · [Browse the source](kiraify-card-studio/) · [Contribution guide (Chinese)](CONTRIBUTING.md) · [Join the discussion](https://github.com/kiraify-tech/card-studio/discussions)
 
-## 安装和使用
+![Front and back of an editable business card rendered from the included example](examples/preview.png)
 
-| 客户端 | 安装 |
+## Install and use
+
+| Client | Install |
 | --- | --- |
-| WorkBuddy | 打开 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选择 Skill ZIP。 [官方说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
-| TRAE | 解压后，把含 `SKILL.md` 的 `kiraify-card-studio` 文件夹放进项目的 `.agents/skills/`，在对话里用 `/` 选择 Skill。 [官方说明](https://docs.trae.cn/ide_skills?lang=zh) |
-| Codex | 把解压后的 `kiraify-card-studio` 文件夹放进项目的 `.agents/skills/`，在对话里调用 `$kiraify-card-studio`。 |
-| ChatGPT | 在账号和工作区提供的 Skills 上传入口选择 ZIP。 [安装说明](kiraify-card-studio/references/chatgpt.md) |
+| WorkBuddy | Open **Skills → Add Skill → Upload Skill** and select the Skill ZIP. [WorkBuddy documentation](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) |
+| TRAE | Unzip the package, copy the `kiraify-card-studio` folder containing `SKILL.md` into your project's `.agents/skills/`, then select the skill with `/` in chat. [TRAE documentation](https://docs.trae.cn/ide_skills?lang=zh) |
+| Codex | Copy the extracted `kiraify-card-studio` folder into your project's `.agents/skills/` and invoke `$kiraify-card-studio` in chat. |
+| ChatGPT | Upload the ZIP through the Skills entry point if your account and workspace provide one. [Installation notes (Chinese)](kiraify-card-studio/references/chatgpt.md) |
 
-可以直接说「做一张深蓝和薄荷绿的双面名片。无需连接绮迹，请输出可编辑 JSON 和正反面 PNG。」宿主模型按所在平台的账号和额度规则使用。需要写入绮迹时，再连接 Kiraify MCP 并登录，可在绮迹选择新建或覆盖主名片设计。
+For agents supported by the [Skills CLI](https://www.skills.sh/docs), install directly from GitHub.
 
-## 在命令行试做一张卡
+```sh
+npx skills add kiraify-tech/card-studio --skill kiraify-card-studio
+```
 
-Python 3.9+。以下命令在仓库根目录运行，使用附带的名片示例和字体。
+> Make a two-sided business card in deep navy and mint. Export editable JSON and PNGs of both sides without connecting to Kiraify.
+
+Your agent's account and model usage follow its own platform rules. To save a design to Kiraify, connect [Kiraify MCP](https://mcp.kiraify.com/mcp) and sign in. You can create a card or replace the design on your primary card. The free Kiraify plan supports both card faces, the default list layout, and solid colors for the page background and the list surface.
+
+## Render the example locally
+
+With Python 3.9 or newer, run this from the repository root. It uses the included example and fonts.
 
 ```sh
 python3 -m venv .venv
@@ -30,14 +40,12 @@ python3 -m venv .venv
   --out output
 ```
 
-Windows 使用 `.venv\Scripts\python.exe` 运行对应命令。输出包括正面、背面、并排预览和排版报告。
+On Windows, use `.venv\Scripts\python.exe` for commands that invoke Python from the virtual environment. The output includes a front image, a back image, a combined preview, and a layout report.
 
-![可编辑双面名片的渲染示例](examples/preview.png)
+## Contribute
 
-## 可以一起做什么
+- Share design ideas and feedback in [Discussions](https://github.com/kiraify-tech/card-studio/discussions).
+- Report a bug or propose a template in [Issues](https://github.com/kiraify-tech/card-studio/issues/new/choose). Include a reproducible example when possible.
+- Fork the repo and open a pull request for templates, design rules, rendering, translations, or tests. See the [JSON format](kiraify-card-studio/references/json-contract.md) and [design grammar](kiraify-card-studio/references/design-grammar.md).
 
-- 用 [Discussions](https://github.com/kiraify-tech/card-studio/discussions) 讨论想做的名片风格、客户端体验或模板方向。
-- 在 [Issues](https://github.com/kiraify-tech/card-studio/issues/new/choose) 报告问题或提议模板，附上可复现的示例。
-- Fork 后提交 Pull Request，共创模板、设计语法、渲染器、翻译或测试。起点是 [JSON 格式](kiraify-card-studio/references/json-contract.md) 和 [设计语法](kiraify-card-studio/references/design-grammar.md)。
-
-Kiraify 原创代码、文档和模板采用 [MIT 许可证](LICENSE)。字体、二维码库与检测模型的许可见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+Original Kiraify code, documentation, and templates are under the [Apache License 2.0](LICENSE) starting with v2.4.1. Earlier distributions under [MIT](https://github.com/kiraify-tech/card-studio/blob/b387cbd1b7907e74810072c4c0f2f3dbb2226040/LICENSE) retain that license. Bundled fonts, the QR library, and the detection model retain their [third-party licenses](THIRD_PARTY_NOTICES.md).
