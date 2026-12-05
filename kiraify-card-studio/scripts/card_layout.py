@@ -188,7 +188,7 @@ def refit_text(e, value, obstacles, area, gap):
 
 
 def prepare_qr(e, value, canvas_width, target=None, extra=0):
-    from card_qr import compact_edge, quiet_padding, qr_matrix
+    from card_qr import compact_edge, qr_matrix, quiet_padding
     from card_review import qr_contrast
     from card_studio import rgba
     style = e.setdefault('style', {})
@@ -341,9 +341,9 @@ FATAL_FINDINGS = {'no_clear_space', 'subject_overlap', 'face_occlusion', 'qr_qui
 
 
 def arrange_face(source, profile, base, options):
-    from PIL import Image
     from card_qr import mobile_scan_failures
     from card_studio import render_scene, resolve
+    from PIL import Image
     growth = {}
     failed = set()
     scale = 340 / source['canvasWidth']

@@ -4,7 +4,6 @@ from tempfile import TemporaryDirectory
 
 from card_studio import ROOT, asset_path, read_json, render, resolve, rgba, write_json
 
-
 GRAMMAR = ROOT / 'grammar'
 TEXT_FIELDS = ('name', 'title', 'company', 'description', 'phone', 'email', 'website', 'address')
 
@@ -87,8 +86,8 @@ def text_fields(profile, character):
 
 
 def collect_art(profile, partner, source_dir, stage, *, reject_source_cuts=False):
-    from PIL import Image, ImageOps
     from card_subject import alpha_footprint, analyze, source_framing
+    from PIL import Image, ImageOps
     primary = 'frontImageUrl' if profile.get('frontImageUrl') else 'avatar'
     reverse = 'avatar' if primary == 'frontImageUrl' and profile.get('avatar') != profile.get(primary) else None
     if profile.get('backImageUrl'):

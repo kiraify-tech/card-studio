@@ -1,9 +1,9 @@
 """Verify the entry points required by the ChatGPT plugin uploader."""
 import json
-from pathlib import Path
 import tempfile
 import unittest
 import zipfile
+from pathlib import Path
 
 from package_skill import build_archive
 from validate_plugin_archive import manifest_errors, validate_archive

@@ -8,6 +8,8 @@
 
 ![随包示例渲染出的可编辑名片正反面](examples/preview.png)
 
+本地渲染可参考[字体原始下载地址](kiraify-card-studio/references/font-sources.md)。
+
 ## 安装和使用
 
 | 客户端 | 安装 |

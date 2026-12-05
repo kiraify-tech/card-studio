@@ -8,6 +8,8 @@ Kiraify Card Studio is an open-source Agent Skill from Kiraify Tech. Design, rec
 
 ![Front and back of an editable business card rendered from the included example](examples/preview.png)
 
+[Original font downloads](kiraify-card-studio/references/font-sources.md) are available for local rendering.
+
 ## Install and use
 
 | Client | Install |

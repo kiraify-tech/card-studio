@@ -2,8 +2,6 @@
 from functools import lru_cache
 from math import ceil
 
-from PIL import Image
-
 from card_layout import bounds, overlaps, prepare_qr
 from card_qr import mobile_scan_failures
 from card_studio import render_scene, resolve
@@ -12,6 +10,7 @@ from card_templates import element
 from card_text import TEXT_LAYOUT_SCALE, clusters, missing_glyphs
 from design_ir import compile_scene, group, node, scene_rules
 from grammar_primitives import covered_family, font_metrics, in_frame, primitive_group
+from PIL import Image
 
 
 class NoFit(ValueError):

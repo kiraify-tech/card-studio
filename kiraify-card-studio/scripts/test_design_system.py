@@ -1,8 +1,10 @@
 """Cover template layout, localized text, and ID-addressed review and edits."""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import card_studio as studio
 import card_templates as templates
@@ -22,7 +24,8 @@ class DesignSystemTests(unittest.TestCase):
     def test_font_lookup_keeps_native_recommendations_and_portable_rendering_distinct(self):
         result = templates.find_card_fonts(language='japanese', style='serif', use='body')
         self.assertIn('ext.google.shippori-mincho.v1', {row['family'] for row in result['fonts']})
-        result = templates.find_card_fonts(portable=True)
+        with tempfile.TemporaryDirectory() as cache, patch.dict(os.environ, {'KIRAIFY_FONT_CACHE': cache}):
+            result = templates.find_card_fonts(portable=True)
         self.assertEqual({row['family'] for row in result['fonts']}, {'Noto Sans SC', 'Noto Serif SC', 'ChillRoundF'})
         self.assertFalse(templates.find_card_fonts('ark-pixel-12px-sc')['fonts'])
 

@@ -1,16 +1,15 @@
 """Behavioral regression tests for the executable design grammars."""
-from argparse import ArgumentParser
 import tempfile
 import unittest
+from argparse import ArgumentParser
 from pathlib import Path
 
-from PIL import Image, ImageDraw
-
 import card_studio as studio
-from card_qr import mobile_scan_failures
 from card_layout import alignment_anchor, arrange_design, bounds
+from card_qr import mobile_scan_failures
 from design_ir import compile_design, review_rules
 from grammar_engine import GRAMMAR, add_commands, load_style, run_command
+from PIL import Image, ImageDraw
 
 
 class GrammarTests(unittest.TestCase):
@@ -117,8 +116,8 @@ class GrammarTests(unittest.TestCase):
         self.assertEqual(right['front']['backgroundColor'], 0xfffaf8ff)
 
     def test_auto_color_uses_each_subject_without_overwriting_explicit_colors(self):
-        from grammar_engine import theme_for
         from card_review import luminance
+        from grammar_engine import theme_for
         modules = studio.read_json(GRAMMAR/'modules.json')
         visuals = studio.read_json(GRAMMAR/'visuals.json')
         duet = load_style('dual_character')

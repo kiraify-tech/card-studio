@@ -57,7 +57,7 @@ App 的 phone/email/address 来源于联系人模块，`qrValue/shareUrl` 来源
 
 | 类型 | 样式键与语义 |
 | --- | --- |
-| `text` | `color,fontSize,fontFamily,fontWeight,italic,letterSpacing,height,maxLines,align,strokeWidth,strokeColor,writingMode,columnLength`。`align` 为 left/center/right，`writingMode` 可为 vertical。默认一行，溢出省略并报告。便携版支持 `Noto Sans SC`、`Noto Serif SC`、`ChillRoundF`，日文字形不足时使用随包回退字体。 |
+| `text` | `color,fontSize,fontFamily,fontWeight,italic,letterSpacing,height,maxLines,align,strokeWidth,strokeColor,writingMode,columnLength`。`align` 为 left/center/right，`writingMode` 可为 vertical。默认一行，溢出省略并报告。便携版支持随包字体和[本地下载的上游字体](typography.md#上游字体下载)，日文字形不足时使用随包回退字体。`fontFamily` 使用字体家族 ID。 |
 | `image` | `shape` 为 rounded/circle/rect，`fit` 为 cover/contain。用 `cropAlignX,cropAlignY` 调整图片在框内的位置，范围 −1 到 1，对应左到右、上到下。支持 `radius,borderColor,borderWidth,transparentBackground`。图片来自绑定或 fallback 本地路径。 |
 | `shape` | `color,radius,strokeColor,strokeWidth`，使用 App 支持的传统简单形状格式。 |
 | `line` | `color`；沿盒子的长轴绘制 1.2 逻辑单位的线。 |

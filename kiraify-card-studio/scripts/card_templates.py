@@ -3,16 +3,16 @@
 import argparse
 import json
 import math
-from pathlib import Path
 import re
 import sys
+from pathlib import Path
 from unicodedata import normalize
 
-from card_studio import ROOT, asset_path, read_json, resolve, rgba, validate, write_json
+from card_fonts import source_metadata
 from card_review import luminance, qr_contrast
+from card_studio import ROOT, asset_path, read_json, resolve, rgba, validate, write_json
 from card_subject import analyze, automatic_crop, nearest_palette, union
 from card_text import TEXT_LAYOUT_SCALE, clusters, fallback_glyphs, metrics_for, missing_glyphs
-
 
 CATALOG = ROOT / 'assets/templates/catalog.json'
 CHARACTER_CATALOG = ROOT / 'assets/templates/character-palettes.json'
@@ -335,9 +335,14 @@ def find_card_fonts(query='', language=None, style=None, use=None, portable=Fals
                if term in f"{font['family']} {font['name']}".casefold()
                and (not language or font['language'] == language)
                and (not style or style in font['styles'])
-               and (not use or use in font['uses'])
-               and (not portable or font['portable'])]
-    return {'revision': catalogue['revision'], 'matched': len(matches), 'fonts': matches}
+               and (not use or use in font['uses'])]
+    available = []
+    for font in matches:
+        metadata = source_metadata(font['family'])
+        is_portable = font['portable'] or metadata.get('downloaded', False)
+        if not portable or is_portable:
+            available.append({**font, **metadata, 'portable': is_portable})
+    return {'revision': catalogue['revision'], 'matched': len(available), 'fonts': available}
 
 
 def qr_style(tokens, template_id, options):
@@ -478,7 +483,7 @@ def main(argv=None):
     fonts.add_argument('--style', choices=('sans', 'serif', 'rounded', 'handwritten', 'display',
                                          'condensed', 'pixel', 'mono', 'tech'))
     fonts.add_argument('--use', choices=('body', 'title', 'label', 'signature'))
-    fonts.add_argument('--portable', action='store_true', help='only bundled portable-renderer fonts')
+    fonts.add_argument('--portable', action='store_true', help='only bundled or downloaded portable-renderer fonts')
     build = sub.add_parser('instantiate')
     build.add_argument('template')
     build.add_argument('--back-template', help='use a separate preset for the back, with the same orientation')

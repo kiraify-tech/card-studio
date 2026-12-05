@@ -1,26 +1,32 @@
 """Measure portable text with the same font, line breaks and baseline used to paint it."""
+import struct
+import unicodedata
 from dataclasses import dataclass
 from functools import cached_property, lru_cache
 from math import ceil
-from pathlib import Path
-import struct
-import unicodedata
 
+from card_fonts import FONTS, cached_font, sources
 
 FONT_FILES = {'Noto Sans SC': 'noto-sans-sc.ttf', 'Noto Serif SC': 'noto-serif-sc.ttf', 'ChillRoundF': 'chill-round.ttf'}
 FALLBACK_FILE = 'kiraify-jp-fallback.ttf'
 TEXT_LAYOUT_SCALE = 8
-FONTS = Path(__file__).resolve().parents[1] / 'assets/fonts'
 OPENING = '([{「『【〈《（［｛〔〖“‘'
 CLOSING = ')]}、。，．！？：；」』】〉》）］｝〕〗”’…!?.,:;'
 
 
+def family_path(family):
+    installed = cached_font(family)
+    if installed is not None:
+        return installed
+    if family in FONT_FILES:
+        return FONTS / FONT_FILES[family]
+    if sources().get(family, {}).get('install'):
+        raise ValueError(f'Portable font missing: {family}; run card_studio.py fetch-fonts {family}')
+    raise ValueError(f'Portable font unsupported: {family}; run card_templates.py fonts --portable or use native rendering')
+
+
 def font_for(style, scale):
-    family = style.get('fontFamily', 'Noto Sans SC')
-    filename = FONT_FILES.get(family)
-    if filename is None:
-        raise ValueError(f'Portable font not bundled: {family}; choose from {list(FONT_FILES)} or use native rendering')
-    return load_font(filename, style, scale)
+    return load_font(family_path(style.get('fontFamily', 'Noto Sans SC')), style, scale)
 
 
 def load_font(filename, style, scale):
@@ -36,7 +42,7 @@ def load_font(filename, style, scale):
     return font
 
 
-@lru_cache(maxsize=len(FONT_FILES) + 1)
+@lru_cache(maxsize=12)
 def cmap_coverage(filename):
     data = (FONTS / filename).read_bytes()
     tables = struct.iter_unpack('>4sIII', data[12:12 + 16 * struct.unpack_from('>H', data, 4)[0]])
@@ -68,15 +74,19 @@ def cmap_coverage(filename):
     return result
 
 
-def fallback_glyphs(text, family):
-    primary = cmap_coverage(FONT_FILES[family])
+def fallback_glyphs_for_path(text, primary_path):
+    primary = cmap_coverage(str(primary_path))
     fallback = cmap_coverage(FALLBACK_FILE)
     return list(dict.fromkeys(c for c in unicodedata.normalize('NFC', text)
                               if ord(c) not in primary and ord(c) in fallback))
 
 
+def fallback_glyphs(text, family):
+    return fallback_glyphs_for_path(text, family_path(family))
+
+
 def missing_glyphs(text, family):
-    primary = cmap_coverage(FONT_FILES[family])
+    primary = cmap_coverage(str(family_path(family)))
     fallback = cmap_coverage(FALLBACK_FILE)
     return list(dict.fromkeys(c for c in unicodedata.normalize('NFC', text) if ord(c) not in primary and ord(c) not in fallback and (
         not c.isspace() and unicodedata.category(c) != 'Cf'
@@ -124,7 +134,7 @@ class TextMetrics:
         return ceil(self.font.size * .92)
 
     def runs(self, text):
-        fallback = set(fallback_glyphs(text, self.style.get('fontFamily', 'Noto Sans SC')))
+        fallback = set(fallback_glyphs_for_path(text, self.font.path))
         if not self.spacing and not fallback:
             return [(self.font, text)]
         runs = []

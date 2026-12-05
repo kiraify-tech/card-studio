@@ -1,0 +1,75 @@
+name: Release
+
+# Publishing a tag builds both ZIPs from that tag and uploads them, so the
+# assets can no longer drift from the tagged source the way v2.4.0 did.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: kiraify-card-studio/scripts/requirements.txt
+      - run: python -m pip install -r kiraify-card-studio/scripts/requirements.txt
+
+      - name: Refuse to publish a tag whose Skill source is incomplete
+        run: |
+          python - <<'PY'
+          import subprocess, sys
+          tracked = subprocess.run(
+              ['git', 'ls-tree', '-r', '--name-only', 'HEAD'],
+              capture_output=True, text=True, check=True).stdout.split()
+          skill = [p for p in tracked if p.startswith('kiraify-card-studio/')]
+          if len(skill) < 60 or 'kiraify-card-studio/SKILL.md' not in skill:
+              sys.exit(f'tag contains {len(skill)} Skill files; refusing to publish an incomplete source tree')
+          print(f'tag carries {len(skill)} Skill files')
+          PY
+
+      - name: Refuse to publish a tag that disagrees with the plugin manifest
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          tag = os.environ['GITHUB_REF_NAME'].removeprefix('v')
+          manifest = json.load(open('kiraify-card-studio/agents/plugin.json', encoding='utf-8'))
+          if manifest['version'] != tag:
+              sys.exit(f"tag {os.environ['GITHUB_REF_NAME']} does not match "
+                       f"plugin.json version {manifest['version']}")
+          print(f'manifest version matches the tag: {tag}')
+          PY
+
+      - name: Package and validate
+        run: |
+          python kiraify-card-studio/scripts/package_skill.py \
+            --format skill --out dist/kiraify-card-studio-skill.zip
+          python kiraify-card-studio/scripts/package_skill.py \
+            --out dist/kiraify-card-studio-plugin.zip
+          python kiraify-card-studio/scripts/validate_plugin_archive.py \
+            dist/kiraify-card-studio-plugin.zip --report dist/validation.json
+
+      - name: Publish the release and its assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # `gh release upload` needs an existing release, and a freshly pushed
+          # tag has none. Create it when it is missing; otherwise refresh the
+          # assets so a re-run cannot leave stale ZIPs behind.
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" \
+              dist/kiraify-card-studio-skill.zip \
+              dist/kiraify-card-studio-plugin.zip \
+              --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              dist/kiraify-card-studio-skill.zip \
+              dist/kiraify-card-studio-plugin.zip \
+              --verify-tag --generate-notes
+          fi

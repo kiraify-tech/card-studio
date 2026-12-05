@@ -7,12 +7,12 @@ Checked 2026-11-15. This is a local checker, not the ChatGPT server validator.
 import argparse
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
 import re
 import stat
 import unicodedata
-from urllib.parse import urlsplit
 import zipfile
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 import yaml
 

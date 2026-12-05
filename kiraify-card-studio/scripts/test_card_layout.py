@@ -1,16 +1,15 @@
 """Exercise the automatic composition, keep-out regions and exported QR pixels."""
 import math
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
-from PIL import Image, ImageDraw
-
-from card_layout import align_layers, arrange_design, bounds, overlaps, subject_zones
-from card_studio import element_layer, render_scene, read_json
+from card_layout import align_layers, arrange_design, bounds, overlaps
+from card_studio import element_layer, read_json, render_scene
 from card_subject import analyze, automatic_crop, projected_regions
-from card_templates import instantiate, CATALOG, CHARACTER_CATALOG
+from card_templates import CATALOG, CHARACTER_CATALOG, instantiate
 from card_text import TEXT_LAYOUT_SCALE, metrics_for
+from PIL import Image, ImageDraw
 from test_card_studio import design
 
 
@@ -118,8 +117,8 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(report['faces']['front']['findings'], [])
 
     def test_colours_rounding_and_all_four_quiet_corners_survive_export(self):
-        from PIL import ImageChops
         from card_studio import rgba
+        from PIL import ImageChops
         url = 'https://example.org/share/ayla'
         p = {'name': 'Ayla', 'shareUrl': url}
         style = {'color': 0xfff1e8ff, 'backgroundColor': 0xff372052, 'radius': 10, 'roundFactor': .85}

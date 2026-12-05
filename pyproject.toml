@@ -1,0 +1,30 @@
+[project]
+name = "kiraify-card-studio"
+version = "2.4.1"
+description = "Open-source Agent Skill for designing, recreating and editing two-sided Kiraify business cards."
+requires-python = ">=3.9"
+license = "Apache-2.0"
+readme = "README.md"
+
+[tool.ruff]
+# The READMEs and SKILL.md promise Python 3.9+. Pinning target-version makes
+# ruff reject syntax and stdlib usage that would silently break that promise.
+target-version = "py39"
+line-length = 200
+extend-exclude = ["kiraify-card-studio/assets"]
+
+[tool.ruff.lint]
+select = [
+    "F",    # pyflakes: unused names, undefined names, real mistakes
+    "E4",   # pycodestyle import-level errors
+    "E7",   # pycodestyle statement-level errors
+    "E9",   # pycodestyle runtime errors
+    "I",    # isort: import order
+    "B",    # bugbear: likely-bug patterns
+    "UP",   # pyupgrade, filtered by target-version
+]
+ignore = [
+    # `l, t, r, b = ...` is the established box-unpacking idiom across the
+    # layout, QR and subject modules. Renaming it is churn, not clarity.
+    "E741",
+]

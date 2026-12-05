@@ -8,6 +8,8 @@ Kiraify Card Studio は、Kiraify Tech が公開するオープンソースの A
 
 ![同梱のサンプルから書き出した編集可能な名刺の表面と裏面](examples/preview.png)
 
+ローカルでのレンダリングには、[フォントの公式ダウンロード先](kiraify-card-studio/references/font-sources.md)を参照できます。
+
 ## インストールと使い方
 
 | クライアント | インストール方法 |

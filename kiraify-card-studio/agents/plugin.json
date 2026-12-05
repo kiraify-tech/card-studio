@@ -1,6 +1,6 @@
 {
   "name": "kiraify-card-studio",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Create and reconstruct editable Kiraify business cards with JSON, image-generation workflows, and bundled PNG rendering.",
   "author": {
     "name": "Kiraify"

@@ -2,9 +2,9 @@
 """Create a ChatGPT plugin ZIP, or a standalone Skill ZIP when explicitly requested."""
 import argparse
 import json
+import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import zipfile
 
 from validate_plugin_archive import manifest_errors, validate_archive
 
@@ -29,28 +29,20 @@ def build_archive(root, target, archive_format='plugin'):
     else:
         prefix = Path(root.name)
     files = sorted(p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name != '.DS_Store')
-    with_blocks = (root / 'scripts/card_studio.py').is_file() and not (root / 'scripts/portrait_blocks.py').is_file()
-    algorithm = None
-    if with_blocks:
-        algorithm = root.parent.parent.parent / 'backend/code/services/portrait_blocks.py'
-        if not algorithm.is_file():
-            raise ValueError('The shared portrait-blocks script is missing')
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=target.parent) as staging:
         candidate = Path(staging) / target.name
-        write_archive(candidate, root, prefix, files, manifest, algorithm)
+        write_archive(candidate, root, prefix, files, manifest)
         candidate.replace(target)
-    return len(files) + (manifest is not None) + with_blocks
+    return len(files) + (manifest is not None)
 
 
-def write_archive(target, root, prefix, files, manifest, algorithm):
+def write_archive(target, root, prefix, files, manifest):
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         if manifest is not None:
             archive.writestr('.codex-plugin/plugin.json', json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
         for file in files:
             archive.write(file, prefix / file.relative_to(root))
-        if algorithm:
-            archive.write(algorithm, prefix / 'scripts/portrait_blocks.py')
     with zipfile.ZipFile(target) as archive:
         if archive.testzip() is not None:
             raise ValueError('ZIP integrity check failed')

@@ -3,20 +3,46 @@
 from __future__ import annotations
 
 import argparse
-from copy import deepcopy
 import hashlib
 import json
 import math
 import re
 import sys
+from copy import deepcopy
 from pathlib import Path
 from unicodedata import normalize
 
-from card_text import TEXT_LAYOUT_SCALE, clusters, font_for, horizontal_layout, metrics_for, missing_glyphs
 from card_qr import corner_inset, qr_matrix, symbol_image
+from card_text import TEXT_LAYOUT_SCALE, clusters, horizontal_layout, metrics_for, missing_glyphs
 
 ROOT = Path(__file__).resolve().parents[1]
-for wheel in (ROOT / 'assets/vendor').glob('*.whl'):
+VENDOR = ROOT / 'assets/vendor'
+# Only these wheels may join sys.path. A glob imported anything dropped into
+# assets/vendor and shadowed an installed package of the same name, so each
+# entry is pinned by size and SHA-256.
+VENDOR_WHEELS = {
+    'qrcode-8.2-py3-none-any.whl': {
+        'size': 45986,
+        'sha256': '16e64e0716c14960108e85d853062c9e8bba5ca8252c0b4d0231b9df4060ff4f',
+    },
+}
+
+
+def vendor_wheels():
+    """Return verified vendor wheels, refusing unknown or altered files."""
+    verified = []
+    for name, expected in VENDOR_WHEELS.items():
+        wheel = VENDOR / name
+        if not wheel.is_file():
+            continue
+        data = wheel.read_bytes()
+        if len(data) != expected['size'] or hashlib.sha256(data).hexdigest() != expected['sha256']:
+            raise ValueError(f'Vendor wheel failed verification: {name}')
+        verified.append(wheel)
+    return verified
+
+
+for wheel in vendor_wheels():
     sys.path.insert(0, str(wheel))
 
 TYPES = {'text', 'image', 'shape', 'line', 'gradient_rect', 'pattern_rect',
@@ -562,8 +588,8 @@ def render_scene(scene, profile, base, width, issues, findings=None, rules=None)
     if not scene.get('photoFace'):
         review = None
         if findings is not None:
-            from card_review import SceneReview
             from card_layout import alignment_findings, subject_zones
+            from card_review import SceneReview
             from card_subject import analyze
             review = SceneReview(findings, rgba, rules.get('bodyTextMinContrast', 4.5), outline)
             zones = subject_zones(scene, profile, base, rules)
@@ -731,6 +757,7 @@ def compare(reference, candidate, out_dir):
 
 def make_portrait_blocks(source_path, output_path, detail=None):
     from importlib.util import module_from_spec, spec_from_file_location
+
     from PIL import Image
 
     source_path, output_path = Path(source_path).resolve(), Path(output_path).resolve()
@@ -755,6 +782,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('doctor')
+    sub.add_parser('font-sources', help='list official source and download URLs for portable fonts')
+    font_download = sub.add_parser('fetch-fonts', help='download selected portable families from upstream')
+    font_download.add_argument('families', nargs='+')
     from grammar_engine import add_commands
     add_commands(sub)
     check = sub.add_parser('validate')
@@ -798,12 +828,31 @@ def main(argv=None):
         if args.command in ('grammars', 'compose'):
             from grammar_engine import run_command
             result = run_command(args)
+        elif args.command in ('font-sources', 'fetch-fonts'):
+            from card_fonts import fetch_fonts, list_sources
+            result = list_sources() if args.command == 'font-sources' else fetch_fonts(args.families)
         elif args.command == 'doctor':
-            import PIL, numpy, qrcode
+            from importlib.metadata import PackageNotFoundError, version
             from importlib.util import find_spec
+
+            import numpy
+            import PIL
+            import qrcode  # noqa: F401  importing proves the bundled wheel loads
             from card_subject import face_detectors
+            # OpenCV is optional: its absence downgrades face detection and QR
+            # decoding, so report the version rather than only its presence.
+            try:
+                import cv2
+                opencv = cv2.__version__
+            except ImportError:
+                opencv = None
+            try:
+                qr = f'qrcode {version("qrcode")}'
+            except PackageNotFoundError:
+                qr = 'qrcode (version unavailable)'
             result = {'ok': True, 'python': sys.version.split()[0], 'Pillow': PIL.__version__,
-                      'numpy': numpy.__version__, 'qr': 'bundled qrcode 8.2',
+                      'numpy': numpy.__version__, 'opencv': opencv, 'qr': qr,
+                      'vendorWheels': [p.name for p in vendor_wheels()],
                       'faceDetectors': list(face_detectors()), 'grammarValidator': find_spec('jsonschema') is not None,
                       'fonts': [p.name for p in (ROOT / 'assets/fonts').glob('*.ttf')],
                       'imageGeneration': 'provided by host conversation tools; not by this script'}

@@ -8,6 +8,8 @@ Kiraify Card Studio는 Kiraify Tech에서 공개한 오픈 소스 Agent Skill입
 
 ![동봉된 예제로 렌더링한 편집 가능한 양면 명함](examples/preview.png)
 
+로컬 렌더링에 사용할 [공식 글꼴 다운로드 링크](kiraify-card-studio/references/font-sources.md)도 제공합니다.
+
 ## 설치 및 사용
 
 | 클라이언트 | 설치 방법 |

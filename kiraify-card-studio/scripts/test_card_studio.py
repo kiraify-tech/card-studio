@@ -4,9 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from PIL import Image
-
 import card_studio as studio
+from PIL import Image
 
 
 def element(eid='one', kind='shape', **overrides):
@@ -140,7 +139,11 @@ class StudioTests(unittest.TestCase):
         e.update(w=100, h=100, style={'color': 0xff000000, 'backgroundColor': 0xffffffff})
         image = studio.element_layer(e, {}, Path('.'), 4, [])
         self.assertEqual(image.getpixel((25, 25)), (255, 255, 255, 255))
-        self.assertIn((0, 0, 0, 255), image.getdata())
+        # getcolors() rather than getdata(): the latter is deprecated in
+        # Pillow 12 and removed in 14, while getcolors works on every
+        # supported Pillow, including the 11.3 that Python 3.9 resolves to.
+        colors = {color for _, color in image.getcolors(maxcolors=image.width * image.height)}
+        self.assertIn((0, 0, 0, 255), colors)
 
     def test_preprocess_and_compare_artifacts(self):
         with tempfile.TemporaryDirectory() as temp:

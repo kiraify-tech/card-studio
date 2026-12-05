@@ -1,11 +1,10 @@
 """Rebuild the bundled Japanese fallback from the repository's OFL Noto Sans JP."""
-from pathlib import Path
 import shutil
-
-from fontTools import subset
-from fontTools.ttLib import TTFont
+from pathlib import Path
 
 from card_text import FONT_FILES, FONTS
+from fontTools import subset
+from fontTools.ttLib import TTFont
 
 
 def main():
