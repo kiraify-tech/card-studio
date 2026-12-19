@@ -83,6 +83,10 @@ def display_text(word, box, spec, theme):
 
 def primitive_group(side, mark, frame, priority, catalog, theme, word, anchor, params=None):
     params = params or {}
+    if catalog[mark].get('square'):
+        x, y, w, h = frame
+        edge = min(w, h)
+        frame = (x + (w-edge)/2, y + (h-edge)/2, edge, edge)
     scale = params.get('scale', 1)
     frame = in_frame(frame, ((1-scale)/2, (1-scale)/2, scale, scale))
     children = []

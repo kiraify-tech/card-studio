@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import card_finishes
 import card_studio as studio
 from card_layout import bounds, visible
 from card_qr import mobile_scan_failures
@@ -70,7 +71,7 @@ def movement_plan(scene, depths, side):
                   key=lambda e: (depths[e['id']], e.get('zIndex', 0)))
 
 
-def moving_layer(e, depth, scene, profile, root):
+def moving_layer(e, depth, scene, profile, root, effect=None):
     if e['type'] == 'image':
         project_image(studio.resolve(e, profile), root, profile)
     scale = WIDTH / scene['canvasWidth']
@@ -88,6 +89,8 @@ def moving_layer(e, depth, scene, profile, root):
         raise ValueError(f'{eid}: empty or off-canvas moving layer')
     # Protect the whole text frame and QR quiet zone even between sampled tilts.
     travel = ceil(min(WIDTH, height) * SHIFT * depth)
+    if effect and effect['id'] == 'depth_blur':
+        travel += ceil(9 * scale * effect['params']['strength'])
     for fixed in scene['elements']:
         if fixed['type'] not in ('text', 'qr') or not visible(fixed, profile):
             continue
@@ -96,7 +99,10 @@ def moving_layer(e, depth, scene, profile, root):
                   min(image.width, ceil(r)-x+travel), min(image.height, ceil(b)-y+travel))
         if region[0] < region[2] and region[1] < region[3] and alpha.crop(region).getbbox():
             raise ValueError(f"{eid}: motion may cover {fixed['id']}, move it or reduce depth")
-    return dict(id=eid, depth=depth, frame=frame, imageUrl=png_url(image))
+    layer = dict(id=eid, depth=depth, frame=frame, imageUrl=png_url(image))
+    if effect:
+        layer['effect'] = effect
+    return layer
 
 
 def build_document(design, profile, plan, root):
@@ -111,7 +117,7 @@ def build_document(design, profile, plan, root):
         pixels = round(WIDTH * scene['canvasHeight'] / scene['canvasWidth'])
         if pixels < 1 or pixels * WIDTH > 24_000_000:
             raise ValueError('Preview height is outside portable rendering limits')
-        depths = plan.get(side, {})
+        depths, effects = card_finishes.normalize(plan.get(side, {}))
         moving = movement_plan(scene, depths, side)
         background = {'color': scene.get('backgroundColor', 0xffffffff)}
         kind = 'solid'
@@ -131,7 +137,7 @@ def build_document(design, profile, plan, root):
         document['faces'].append(face)
         if moving:
             layers = [dict(id=BASE_ID, source='card', depth=0)]
-            layers.extend(moving_layer(e, depths[e['id']], scene, profile, root) for e in moving)
+            layers.extend(moving_layer(e, depths[e['id']], scene, profile, root, effects.get(e['id'])) for e in moving)
             face['motion'] = dict(parallaxLayers=layers, maxShiftFraction=SHIFT)
         scene['elements'] = [e for e in scene['elements'] if e['id'] not in depths]
         for e in scene['elements']:
@@ -192,7 +198,7 @@ def read_base(document, face, temp):
     return studio.render_scene(scene, {}, temp, WIDTH, [])
 
 
-def recompose(base, layers, shift=0):
+def recompose(base, layers, shift=0, scale=1):
     w, h = base.size
     out = base.copy()
     for layer, image in layers:
@@ -200,6 +206,7 @@ def recompose(base, layers, shift=0):
         if (round(box['width']*w), round(box['height']*h)) != image.size:
             raise ValueError('Unexpected motion image size')
         dx = shift * min(w, h) * layer['depth']
+        image = card_finishes.apply(image, layer.get('effect'), shift / SHIFT, 0, scale)
         out.alpha_composite(image, (round(box['x']*w + dx), round(box['y']*h)))
     return studio.clip(out, studio.mask_for(out.size, max(out.size) * 3.18 / 85.60))
 
@@ -260,7 +267,7 @@ def proof(document, original, profile, root, folder, temp):
             for index, (_, image) in enumerate(layers, 1):
                 image.save(folder/f'{side}-layer-{index}.png')
             for sign, label in ((-1, 'left'), (1, 'right')):
-                tilted = recompose(base, layers, sign * motion['maxShiftFraction'])
+                tilted = recompose(base, layers, sign * motion['maxShiftFraction'], WIDTH / face['canvas']['width'])
                 tilted.save(folder/f'{side}-{label}.png')
                 mobile.append(thumbnail(tilted))
         codes = [(e['id'], str(studio.resolve(e, profile)), bounds(e)) for e in original[side]['elements']
@@ -272,6 +279,7 @@ def proof(document, original, profile, root, folder, temp):
         rows.append((base, foreground, actual, actual))
         report[side] = dict(zeroTiltPixelMatch=True, editableElements=len(face['layers']),
                             qrScan='not_applicable' if not codes else 'unavailable' if failed is None else 'passed',
+                            effects={layer['id']: layer['effect'] for layer, _ in layers if 'effect' in layer},
                             movingIds=[layer['id'] for layer, _ in layers])
     proof_sheet(rows, folder)
     return report

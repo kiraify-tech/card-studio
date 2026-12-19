@@ -31,7 +31,10 @@ def alpha_footprint(alpha):
     left, top, right, bottom = (int(v) for v in (columns.min(), rows.min(), columns.max()+1, rows.max()+1))
     # A waist cut has a substantial continuous horizontal run at the base.
     # Compare to the visible subject width so source padding does not matter.
-    bottom_rows = strong[max(top, bottom-3):bottom, left:right]
+    # High-resolution cutouts may have several antialiased rows below a
+    # straight waist. Keep the band narrow so shoes do not look like a cut.
+    band = min(8, max(3, round(.004*(bottom-top))))
+    bottom_rows = strong[max(top, bottom-band):bottom, left:right]
     cut = False
     if bottom_rows.size and (right-left) >= 12:
         cut = longest_run(bottom_rows.any(axis=0)) >= .52*(right-left)

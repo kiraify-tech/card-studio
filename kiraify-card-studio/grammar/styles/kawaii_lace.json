@@ -2,11 +2,6 @@
   "id": "kawaii_lace",
   "version": 1,
   "name": "甜美洛丽塔",
-  "composition": [
-    "inset_portrait",
-    "center_stage",
-    "left_anchor"
-  ],
   "hierarchy": {
     "subject": 0.4,
     "readability": 0.36,
@@ -35,5 +30,19 @@
     "safeMargin": 0.052,
     "gap": 0.025,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "lace",
+    "masthead": "Chérie",
+    "reverse": "center",
+    "palette": {
+      "background": "#FFF0E6",
+      "reverse": "#FCF0E7",
+      "ink": "#652345",
+      "muted": "#764261",
+      "accent": "#BC3762",
+      "panel": "#F9BECA",
+      "motif": "#E57D96"
+    }
   }
 }

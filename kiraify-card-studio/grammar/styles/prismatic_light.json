@@ -1,0 +1,49 @@
+{
+  "id": "prismatic_light",
+  "version": 1,
+  "name": "棱镜光谱",
+  "hierarchy": {
+    "subject": 0.37,
+    "readability": 0.36,
+    "balance": 0.16
+  },
+  "typography": "stage",
+  "color": "P037",
+  "material": "stage_light",
+  "decoration": {
+    "motif": "crystal_fan",
+    "optional": [
+      "star_cluster",
+      "corner_ticks",
+      "chrome_orbit"
+    ],
+    "maxGroups": 4
+  },
+  "content": {
+    "backLayout": "stage_bill",
+    "frontFields": [
+      "name",
+      "character",
+      "title"
+    ]
+  },
+  "constraints": {
+    "safeMargin": 0.052,
+    "gap": 0.025,
+    "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "refraction",
+    "masthead": "Spectra",
+    "reverse": "column",
+    "palette": {
+      "background": "#10102E",
+      "reverse": "#191734",
+      "ink": "#FAF8FF",
+      "muted": "#D7CEFF",
+      "accent": "#A7EFFF",
+      "panel": "#7468F3",
+      "motif": "#F36BBA"
+    }
+  }
+}

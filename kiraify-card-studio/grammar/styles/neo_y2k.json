@@ -2,11 +2,6 @@
   "id": "neo_y2k",
   "version": 1,
   "name": "Neo-Y2K",
-  "composition": [
-    "center_stage",
-    "right_anchor",
-    "inset_portrait"
-  ],
   "hierarchy": {
     "subject": 0.46,
     "readability": 0.41,
@@ -36,5 +31,19 @@
     "safeMargin": 0.061,
     "gap": 0.029,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "orbit",
+    "masthead": "Orbit",
+    "reverse": "center",
+    "palette": {
+      "background": "#ECEAFD",
+      "reverse": "#E8E6FA",
+      "ink": "#282065",
+      "muted": "#473477",
+      "accent": "#6241B8",
+      "panel": "#B7AAF3",
+      "motif": "#B1ECFF"
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "kiraify-card-studio",
-  "version": "2.6.0",
+  "version": "2.7.0-preview.4",
   "description": "Create and reconstruct editable Kiraify business cards with JSON, image-generation workflows, and bundled PNG rendering.",
   "author": {
     "name": "Kiraify"
@@ -10,7 +10,7 @@
     "developerName": "Kiraify",
     "displayName": "Kiraify 名片工作室",
     "shortDescription": "双面名片、手绘角色、分层校样与可换图模板",
-    "longDescription": "用 10 套设计语法和 10 款印刷构图制作双面名片，内含 6 位手绘示例角色。支持参考图复刻、同图多款、扫码验证、可换图模板和 V2 视差草稿。可离线导出可编辑 JSON、正反面 PNG 和排版诊断。",
+    "longDescription": "提供 34 种通用构图、14 套通用语法、14 款印刷构图和 6 位手绘示例角色。根据人物和主题调整取景与配色，按图层控制镭射、玻璃、局部反光和景深虚化。可离线导出可编辑 JSON、正反面 PNG、排版报告与 V2 视差草稿。",
     "category": "Creativity",
     "capabilities": ["Interactive", "Read", "Write"],
     "brandColor": "#163F36",

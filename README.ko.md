@@ -44,11 +44,22 @@ python3 -m venv .venv
 
 Windows에서는 가상 환경의 Python 명령에 `.venv\Scripts\python.exe`를 사용합니다. 앞면, 뒷면, 양면 미리보기, 레이아웃 보고서가 생성됩니다.
 
+## 그림 아래에 글자 배치하기
+
+[앞면 레이아웃 34종](kiraify-card-studio/references/compositions.md)과 디자인 스타일 14종을 자유롭게 조합할 수 있습니다. `--composition caption`을 지정하면 앞면의 모든 글자를 그림 아래에 배치하는 레이아웃 4종 중 하나를 자동으로 선택합니다.
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py compose \
+  --profile kiraify-card-studio/assets/examples/sketchbook/skate_notes.json \
+  --orientation portrait --style scrapbook --composition photo_caption \
+  --image-share 70% --divider wave --framing breakout --out output/photo-wave
+```
+
 ## 손그림 명함 만들기
 
 ![손그림 명함 예시 여섯 가지](examples/sketchbook.png)
 
-양면 인쇄 레이아웃 10종과 ImageGen으로 만든 가상 인물 6명이 포함되어 있습니다. 위의 안내에 따라 의존성을 설치한 후 저장소 루트에서 다음 명령을 실행하세요.
+양면 인쇄 레이아웃 14종과 ImageGen으로 만든 가상 인물 6명이 포함되어 있습니다. 위의 안내에 따라 의존성을 설치한 후 저장소 루트에서 다음 명령을 실행하세요.
 
 ```sh
 .venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide

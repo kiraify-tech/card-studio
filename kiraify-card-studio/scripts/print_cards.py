@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import optical_layouts
 import print_motifs
 import sketchbook
 from card_layers import export_layers
@@ -82,7 +83,7 @@ class Card:
 
     def image(self, key, image, box, *, depth=0, circle=False, recipe):
         template = self.design['templateId']
-        prefix = f'{template}-' if template in sketchbook.LAYOUTS else ''
+        prefix = f'{template}-' if template in REPLACEABLE else ''
         path = f'assets/{prefix}{self.side}-{key}.png'
         image.save(self.root/path)
         self.assets.append(dict(file=path, face=self.side, element=key, recipe=recipe))
@@ -107,6 +108,9 @@ class Card:
         if scale > 1:
             image = image.resize((image.width*scale, image.height*scale), Image.Resampling.LANCZOS)
         options = dict(ink=ink or self.ink, paper=paper or self.paper, pitch=pitch*scale, stroke=stroke)
+        if circle and effect == 'sticker' and image.getchannel('A').getextrema()[0] >= 32:
+            # A close portrait may be opaque inside its round mat.
+            image = ImageOps.expand(image, 1, (0, 0, 0, 0))
         tile = treat(image, effect, **options)
         if mirror:
             tile = ImageOps.mirror(tile)
@@ -239,10 +243,29 @@ def bookplate(c, whole, portrait, detail):
 
 LAYOUTS = {fn.__name__: fn for fn in (priority_mail, star_atlas, screen_zine, bookplate)}
 LAYOUTS.update(sketchbook.LAYOUTS)
+LAYOUTS.update(optical_layouts.LAYOUTS)
+REPLACEABLE = set(sketchbook.LAYOUTS) | set(optical_layouts.LAYOUTS)
+
+
+def finish_plan(c, style, request):
+    # A published hero stays editable in the base. Coat only the independent
+    # foreground of those templates, so no baked portrait survives a swap.
+    defaults = c.spec.get('finishes', {})
+    if request == 'none' or (not request and not defaults):
+        return
+    for side, plan in c.plan.items():
+        fx = request if request and request != 'auto' else defaults.get(side, 'specular')
+        for key, depth in plan.items():
+            if key == 'hero' and style in REPLACEABLE:
+                continue
+            plan[key] = dict(depth=depth, effect=dict(id=fx, params=dict(strength=.83)))
 
 
 def run_command(args):
-    spec = read_json(CATALOG)[args.style]
+    catalog = read_json(CATALOG)
+    style = args.style
+    if getattr(args, 'theme', None) and style != 'auto':
+        raise ValueError('Choose --style auto when using --theme')
     dest, source = Path(args.out).resolve(), Path(args.profile).resolve()
     if dest.exists():
         raise ValueError('Use a new print-card output folder')
@@ -256,14 +279,32 @@ def run_command(args):
     if whole[0].getchannel('A').getextrema()[0] >= 32:
         raise ValueError('Use a transparent character cutout for the print layouts')
     x,y,r,b = whole[1]['crop']
-    portrait = source_image(path, args.portrait_box or (x,y,r,min(b, y+r-x)))
+    selection = None
+    box = args.portrait_box
+    if style == 'auto' or style in optical_layouts.LAYOUTS:
+        from subject_layout import direction, portrait_crop
+        selection = direction(path, getattr(args, 'theme', None), profile)
+        if style == 'auto':
+            style = next(k for k, v in catalog.items() if v.get('grammar') == selection['grammar'])
+        selection['selectedLayout'] = style
+        if box:
+            selection['cropMethod'] = 'manual'
+        else:
+            box, selection['cropMethod'] = portrait_crop(whole, selection)
+        selection['portraitBox'] = box
+    spec = catalog[style]
+    portrait = source_image(path, box or (x,y,r,min(b, y+r-x)))
     detail = source_image(path, args.detail_box) if args.detail_box else None
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as temp:
         folder = Path(temp)/'draft'
         (folder/'assets').mkdir(parents=True)
-        c = Card(folder, args.style, spec, profile, args.character_name, args.wordmark)
-        LAYOUTS[args.style](c, whole, portrait, detail)
+        c = Card(folder, style, spec, profile, args.character_name, args.wordmark)
+        if selection:
+            c.subject = selection
+            write_json(folder/'selection.json', selection)
+        LAYOUTS[style](c, whole, portrait, detail)
+        finish_plan(c, style, getattr(args, 'finish', None))
         used = {e['binding'] for side in c.plan for e in c.design[side]['elements'] if e.get('binding')}
         fields = {key: profile[key] for key in profile if key in used}
         unused = sorted(set(profile)-used-{'frontImageUrl','assetMap','socialLinks'})
@@ -284,7 +325,7 @@ def run_command(args):
             item['files'] = {k:Path(v).relative_to(folder).as_posix() for k,v in item['files'].items()}
             write_json(target/'render-report.json',report)
         export_layers(folder/'design.json',folder/'v2',fields,c.plan)
-        if args.style in sketchbook.LAYOUTS:
+        if style in REPLACEABLE:
             # Native App profiles replace both heroes through the same source. The
             # portable design retains baked crops for renderers without printEffect.
             app = deepcopy(c.design)
@@ -293,14 +334,14 @@ def run_command(args):
                 hero['binding'] = 'frontImageUrl'
                 hero['style']['printEffect'] = app_print_effect(spec, side, hero['fallback'])
             write_json(folder/'app-design.json', app)
-        manifest = dict(mode='print-card', layout=args.style, sourceImages=[whole[1]], generatedAssets=c.assets,
+        manifest = dict(mode='print-card', layout=style, sourceImages=[whole[1]], generatedAssets=c.assets,
                         appPrintEffects={side: app_print_effect(spec, side) for side in ('front', 'back')},
                         character=args.character_name, wordmark=args.wordmark, unusedFields=unused,
                         inferred=[], uncertainFields=[], validation='passed', renderer='pillow-portable',
                         visualReview='not_run', sourceCredit=args.credit)
         write_json(folder/'manifest.json',manifest)
         folder.rename(dest)
-    return dict(ok=True, output=str(dest), layout=args.style, unusedFields=unused)
+    return dict(ok=True, output=str(dest), layout=style, unusedFields=unused)
 
 
 def proof_sheet(args):

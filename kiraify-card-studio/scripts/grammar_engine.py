@@ -10,17 +10,26 @@ TEXT_FIELDS = ('name', 'title', 'company', 'description', 'phone', 'email', 'web
 
 def add_commands(sub):
     listing = sub.add_parser('grammars', help='list design grammars and their reusable modules')
-    listing.add_argument('--style', help='show a complete editable grammar recipe')
+    query = listing.add_mutually_exclusive_group()
+    query.add_argument('--composition', help='inspect one independent layout, including both orientations')
+    query.add_argument('--style', help='show a complete editable grammar recipe')
     build = sub.add_parser('compose', help='solve a design grammar and render an editable two-sided card')
     source = build.add_mutually_exclusive_group()
+    source.add_argument('--theme', help='choose a grammar from the theme, title and subject geometry')
     source.add_argument('--style', help='built-in style ID')
     source.add_argument('--grammar', help='custom grammar JSON')
     build.add_argument('--profile', required=True)
     build.add_argument('--out', required=True, help='new output directory')
     build.add_argument('--orientation', choices=('landscape', 'portrait'), default='landscape')
-    build.add_argument('--composition', help='pin a front strategy from this grammar')
+    build.add_argument('--composition', help='shared layout ID, caption, auto, edition, or a legacy strategy')
+    from caption_layout import DIVIDERS, FRAMING, image_share
+    build.add_argument('--image-share', type=image_share, help='upper image height for captions, e.g. 0.7 or 70%')
+    build.add_argument('--divider', choices=DIVIDERS, help='boundary between artwork and lower text')
+    build.add_argument('--framing', choices=FRAMING, help='subject placement relative to the upper picture frame')
     build.add_argument('--typography')
     build.add_argument('--back-layout')
+    build.add_argument('--classic', action='store_true', help='use the original composition and type system')
+    build.add_argument('--masthead', help='replace the optional display lettering on both sides')
     build.add_argument('--density', choices=('sparse', 'medium', 'rich'), default='medium')
     build.add_argument('--palette', default='auto')
     build.add_argument('--character-name', help='character lettering, independently of the cardholder name')
@@ -48,7 +57,7 @@ def check_grammar(recipe, modules, primitives):
         raise ValueError('Invalid design grammar: ' + ', '.join(f'{e.json_path}: {e.message}' for e in errors))
     decor = recipe['decoration']
     marks = [decor['motif'], *decor['optional']]
-    references = [(recipe['composition'], modules['compositions']), ([recipe['typography']], modules['typography']),
+    references = [(recipe.get('composition', ()), modules['compositions']), ([recipe['typography']], modules['typography']),
                   ([recipe['material']], modules['material']), ([recipe['content']['backLayout']], modules['backLayouts']),
                   (marks, primitives), (decor.get('parameters', {}), marks)]
     for keys, library in references:
@@ -198,11 +207,22 @@ def compose(args, grammar, modules, primitives, stage, dest):
         raise ValueError('Surface texture and decorative marks must be distinct')
     if not .5 <= args.subject_scale <= 1:
         raise ValueError('--subject-scale must be within 0.5..1')
-    strategies = grammar['composition']
-    if args.composition:
-        if args.composition not in strategies:
-            raise ValueError(f'Choose a compatible composition from {strategies}')
-        strategies = [args.composition]
+    from caption_layout import caption_request
+    from composition_library import candidates, compositions
+    library, request, panel = caption_request(args, compositions())
+    classic = getattr(args, 'classic', False)
+    params = grammar['decoration'].get('parameters')
+    shared = request in library or request == 'auto'
+    strategy_pin = request in modules['compositions']
+    if request and not (strategy_pin or shared or request == 'edition'):
+        raise ValueError(f'Unknown composition {request}. Run grammars for the available IDs.')
+    if (shared or request == 'edition') and (classic or not grammar.get('edition') or params):
+        raise ValueError('Shared layouts require an edition grammar without legacy decoration parameters or --classic')
+    # Old recipes can still embed layout defaults. New styles are pure paint
+    # and typography. Only the compatibility paths consume the old grids.
+    legacy = read_json(GRAMMAR/'legacy-layouts.json').get(grammar['id'], {})
+    defaults = legacy.get('strategies', ['left_anchor', 'right_anchor', 'center_stage'])
+    strategies = [request] if strategy_pin else grammar.get('composition', defaults)
     source = Path(args.profile).resolve()
     profile = read_json(source)
     fields = text_fields(profile, args.character_name)
@@ -214,6 +234,17 @@ def compose(args, grammar, modules, primitives, stage, dest):
         raise ValueError('A partner needs a primary frontImageUrl or avatar')
     word = args.character_name or profile['name']
     visual = read_json(GRAMMAR/'visuals.json').get(grammar['id'], {})
+    edition = None if getattr(args, 'classic', False) else grammar.get('edition')
+    if edition and 'palette' in visual:
+        visual['palette'].update(edition.get('palette', {}))
+    if getattr(args, 'masthead', None) is not None:
+        if not edition:
+            raise ValueError('--masthead requires an edition grammar')
+        if not args.masthead.strip():
+            raise ValueError('--masthead requires visible text')
+        edition['masthead'] = args.masthead.strip()
+        check_grammar(grammar, modules, primitives)
+        edition = dict(edition, custom_masthead=True)
     theme = theme_for(grammar, modules, art, args.palette, visual)
     qr = None
     if args.qr:
@@ -229,6 +260,22 @@ def compose(args, grammar, modules, primitives, stage, dest):
               for i, s in enumerate(strategies) for delta in (0, -.125, .083)
               for plate in ((False, True) if s == 'center_stage' and art.get('hero') and canvas[0] >= canvas[1]
                             else (False,))]
+    if edition:
+        from grammar_edition import Edition
+        grid = legacy.get('grid', {'side': 'right', 'align': 'left', 'share': .56})
+        solver.edition = Edition(solver, {**grid, **edition}, args.density)
+        # Geometry comes from the shared catalog. Legacy jobs and custom
+        # primitive layouts keep their original strategy and constraints.
+        if shared:
+            fronts = candidates(solver, library, request, args.subject_scale, panel)
+        elif request == 'edition':
+            fronts = [({'strategy': 'edition', 'adjustment': delta, 'scale': args.subject_scale}, 0)
+                      for delta in (0, -.055, .045)]
+        elif not request and not params:
+            if 'hero' in art and solver.edition.recipe['side'] != 'pair':
+                fronts[0:0] = candidates(solver, library, 'auto', args.subject_scale)
+            fronts[0:0] = [({'strategy': 'edition', 'adjustment': delta, 'scale': args.subject_scale},
+                            .42 - abs(delta)*.55) for delta in (0, -.055, .045)]
     front = solver.choose('front', fronts, solver.front)
     layouts = [grammar['content']['backLayout']]
     if not args.back_layout and layouts[0] != 'notebook':
@@ -238,6 +285,8 @@ def compose(args, grammar, modules, primitives, stage, dest):
               -.13*i-.012*index-extra*.0004-.03*plate)
              for i, layout in enumerate(layouts) for index, band in enumerate(bands)
              for extra in ((0, 8, 16) if qr else (0,)) for plate in ((False, True) if qr else (False,))]
+    if edition and not args.back_layout and 'reverse' not in art and not grammar['decoration'].get('parameters'):
+        backs.insert(0, ({'layout': 'edition', 'band': 0, 'qr_extra': 0, 'plate': True}, .39))
     back = solver.choose('back', backs, lambda **options: solver.back(fields=fields, qr_binding=qr, **options))
     ir = {'version': 1, 'templateId': 'grammar_'+grammar['id'], 'grammar': grammar, 'theme': theme,
           'marks': marks, 'showQr': bool(qr), 'subjects': art, 'faces': {'front': front, 'back': back}}
@@ -274,6 +323,15 @@ def compose(args, grammar, modules, primitives, stage, dest):
 def run_command(args):
     modules, primitives = (read_json(GRAMMAR/f) for f in ('modules.json', 'primitives.json'))
     if args.command == 'grammars':
+        from composition_library import compositions
+        library = compositions()
+        query = getattr(args, 'composition', None)
+        if query == 'caption':
+            return {key: row for key, row in library.items() if 'footer' in row}
+        if query:
+            if query not in library:
+                raise ValueError(f'Unknown shared composition {query}')
+            return {'id': query, **library[query]}
         prints = read_json(GRAMMAR/'print-layouts.json')
         if args.style:
             if args.style in prints:
@@ -281,9 +339,21 @@ def run_command(args):
             return load_style(args.style)
         return {'styles': {s.stem: read_json(s)['name'] for s in sorted((GRAMMAR/'styles').glob('*.json'))},
                 'printLayouts': prints,
-                **{k: list(v) for k, v in modules.items()}, 'primitives': list(primitives)}
-    grammar = read_json(args.grammar) if args.grammar else load_style(
-        args.style or ('dual_character' if args.partner else 'hero_typography'))
+                'compositions': {key: item['name'] for key, item in library.items()},
+                'legacyCompositions': list(modules['compositions']),
+                **{k: list(v) for k, v in modules.items() if k != 'compositions'}, 'primitives': list(primitives)}
+    choice = None
+    if getattr(args, 'theme', None) is not None and not args.partner:
+        from subject_layout import direction
+        profile_path = Path(args.profile).resolve()
+        profile = read_json(profile_path)
+        image = profile.get('frontImageUrl') or profile.get('avatar')
+        choice = direction(asset_path(image, profile_path.parent, profile) if image else None,
+                           args.theme, profile, general=True)
+        grammar = load_style(choice['grammar'])
+    else:
+        grammar = read_json(args.grammar) if args.grammar else load_style(
+            args.style or ('dual_character' if args.partner else 'hero_typography'))
     dest = Path(args.out).resolve()
     if dest.exists():
         raise ValueError('--out must name a new directory')
@@ -292,5 +362,7 @@ def run_command(args):
         stage = Path(staging)/'card'
         stage.mkdir()
         result = compose(args, grammar, modules, primitives, stage, dest)
+        if choice:
+            write_json(stage/'selection.json', choice)
         stage.rename(dest)
     return result

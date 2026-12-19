@@ -44,11 +44,22 @@ python3 -m venv .venv
 
 Windows 請使用 `.venv\Scripts\python.exe` 執行相應的 Python 指令。輸出包含正面、背面、並排預覽與版面報告。
 
+## 試做上圖下文名片
+
+[34 種通用構圖](kiraify-card-studio/references/compositions.md)可自由搭配 14 套設計語法。使用 `--composition caption`，可自動從四種落款中挑選，將正面文字全部排在圖片下方。
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py compose \
+  --profile kiraify-card-studio/assets/examples/sketchbook/skate_notes.json \
+  --orientation portrait --style scrapbook --composition photo_caption \
+  --image-share 70% --divider wave --framing breakout --out output/photo-wave
+```
+
 ## 試做手繪名片
 
 ![六款手繪名片範例](examples/sketchbook.png)
 
-套件提供十款雙面印刷構圖與六位由 ImageGen 生成的虛構角色。依照上文安裝相依套件後，在儲存庫根目錄執行以下指令。
+套件提供十四款雙面印刷構圖與六位由 ImageGen 生成的虛構角色。依照上文安裝相依套件後，在儲存庫根目錄執行以下指令。
 
 ```sh
 .venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide

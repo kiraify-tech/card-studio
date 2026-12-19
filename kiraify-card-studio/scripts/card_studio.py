@@ -65,7 +65,7 @@ STYLE_KEYS = {
                      'radius', 'strokeColor', 'borderWidth'},
     'circle': {'color', 'blur'}, 'glow_circle': {'color', 'blur'},
     'qr': {'color', 'backgroundColor', 'padding', 'radius', 'roundEdges', 'roundFactor', 'fitQuietZone'},
-    'polygon': {'sides', 'isStar', 'starRatio', 'turn', 'color', 'colors',
+    'polygon': {'sides', 'points', 'isStar', 'starRatio', 'turn', 'color', 'colors',
                 'strokeColor', 'strokeWidth'},
 }
 
@@ -481,10 +481,20 @@ def element_layer(e, profile, base, scale, issues, findings=None, qr_geometry=No
         n = max(3, min(12, s.get('sides', 6)))
         star = s.get('isStar', False)
         points = []
-        for i in range(n * (2 if star else 1)):
-            angle = (i / (n * (2 if star else 1)) + s.get('turn', .25)) * 2 * math.pi
-            r = s.get('starRatio', .48) if star and i % 2 else 1
-            points.append((w / 2 + (w - 1) / 2 * r * math.cos(angle), h / 2 + (h - 1) / 2 * r * math.sin(angle)))
+        if 'points' in s:
+            raw = s['points']
+            if not isinstance(raw, list) or not 3 <= len(raw) <= 1000:
+                raise ValueError('Expected 3 to 1000 normalized polygon points')
+            for item in raw:
+                pair = [item.get('x'), item.get('y')] if isinstance(item, dict) else item
+                if not isinstance(pair, list) or len(pair) != 2 or not all(number(v) and 0 <= v <= 1 for v in pair):
+                    raise ValueError('Expected polygon coordinates in [0, 1]')
+                points.append((pair[0] * (w - 1), pair[1] * (h - 1)))
+        else:
+            for i in range(n * (2 if star else 1)):
+                angle = (i / (n * (2 if star else 1)) + s.get('turn', .25)) * 2 * math.pi
+                r = s.get('starRatio', .48) if star and i % 2 else 1
+                points.append((w / 2 + (w - 1) / 2 * r * math.cos(angle), h / 2 + (h - 1) / 2 * r * math.sin(angle)))
         mask = Image.new('L', size)
         ImageDraw.Draw(mask).polygon(points, fill=255)
         out = gradient(size, s['colors'], {}) if len(s.get('colors', [])) >= 2 else Image.new('RGBA', size, color)
@@ -794,7 +804,11 @@ def main(argv=None):
     from card_materials import add_commands as add_material_commands
     add_material_commands(sub)
     prints = sub.add_parser('print-card', help='compose a two-sided print layout and verify its V2 draft')
-    prints.add_argument('--style', choices=read_json(ROOT/'grammar/print-layouts.json'), required=True)
+    from card_finishes import FINISHES
+    prints.add_argument('--style', choices=['auto', *read_json(ROOT/'grammar/print-layouts.json')], required=True)
+    prints.add_argument('--theme', help='theme keywords for --style auto')
+    prints.add_argument('--finish', choices=['auto', 'none', *FINISHES],
+                        help='override the moving artwork finish on both sides')
     prints.add_argument('--profile', required=True)
     prints.add_argument('--character-name', required=True)
     prints.add_argument('--wordmark', required=True)

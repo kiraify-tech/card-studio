@@ -1,0 +1,169 @@
+{
+  "acid_graphics": {
+    "strategies": [
+      "left_anchor",
+      "panoramic_header",
+      "right_anchor"
+    ],
+    "grid": {
+      "side": "left",
+      "align": "left",
+      "share": 0.59
+    }
+  },
+  "botanical_window": {
+    "strategies": [
+      "inset_portrait",
+      "offset_column",
+      "right_anchor"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "center",
+      "share": 0.56
+    }
+  },
+  "cybercore": {
+    "strategies": [
+      "offset_column",
+      "right_anchor",
+      "panoramic_header"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "left",
+      "share": 0.53
+    }
+  },
+  "digital_maximalism": {
+    "strategies": [
+      "left_anchor",
+      "offset_column",
+      "inset_portrait"
+    ],
+    "grid": {
+      "side": "left",
+      "align": "left",
+      "share": 0.54
+    }
+  },
+  "dual_character": {
+    "strategies": [
+      "paired_columns",
+      "paired_stage"
+    ],
+    "grid": {
+      "side": "pair",
+      "align": "center",
+      "share": 0.68
+    }
+  },
+  "hero_typography": {
+    "strategies": [
+      "center_stage",
+      "left_anchor",
+      "right_anchor"
+    ],
+    "grid": {
+      "side": "left",
+      "align": "left",
+      "share": 0.62
+    }
+  },
+  "idol_stage": {
+    "strategies": [
+      "right_anchor",
+      "center_stage",
+      "panoramic_header"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "left",
+      "share": 0.6
+    }
+  },
+  "japanese_editorial": {
+    "strategies": [
+      "offset_column",
+      "panoramic_header",
+      "right_anchor"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "left",
+      "share": 0.56
+    }
+  },
+  "kawaii_lace": {
+    "strategies": [
+      "inset_portrait",
+      "center_stage",
+      "left_anchor"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "center",
+      "share": 0.55
+    }
+  },
+  "moonlit_scroll": {
+    "strategies": [
+      "panoramic_header",
+      "right_anchor",
+      "offset_column"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "left",
+      "share": 0.61
+    }
+  },
+  "neo_y2k": {
+    "strategies": [
+      "center_stage",
+      "right_anchor",
+      "inset_portrait"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "left",
+      "share": 0.59
+    }
+  },
+  "prismatic_light": {
+    "strategies": [
+      "right_anchor",
+      "panoramic_header",
+      "center_stage"
+    ],
+    "grid": {
+      "side": "right",
+      "align": "left",
+      "share": 0.6
+    }
+  },
+  "scrapbook": {
+    "strategies": [
+      "left_anchor",
+      "offset_column",
+      "inset_portrait"
+    ],
+    "grid": {
+      "side": "left",
+      "align": "left",
+      "share": 0.54
+    }
+  },
+  "vinyl_sleeve": {
+    "strategies": [
+      "left_anchor",
+      "inset_portrait",
+      "right_anchor"
+    ],
+    "grid": {
+      "side": "left",
+      "align": "left",
+      "share": 0.58
+    }
+  }
+}

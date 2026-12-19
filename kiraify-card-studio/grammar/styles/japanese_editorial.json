@@ -2,11 +2,6 @@
   "id": "japanese_editorial",
   "version": 1,
   "name": "日系杂志",
-  "composition": [
-    "offset_column",
-    "panoramic_header",
-    "right_anchor"
-  ],
   "hierarchy": {
     "subject": 0.37,
     "readability": 0.36,
@@ -35,5 +30,19 @@
     "safeMargin": 0.052,
     "gap": 0.025,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "folio",
+    "masthead": "余白",
+    "reverse": "split",
+    "palette": {
+      "background": "#F8F4E9",
+      "reverse": "#F8F4E9",
+      "ink": "#172C29",
+      "muted": "#324B48",
+      "accent": "#C7462B",
+      "panel": "#D4E2D5",
+      "motif": "#89AC97"
+    }
   }
 }

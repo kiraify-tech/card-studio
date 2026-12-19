@@ -36,6 +36,168 @@ class GrammarTests(unittest.TestCase):
         run_command(args)
         return tuple(studio.read_json(dest/file) for file in ('design.json', 'design-ir.json', 'profile.json', 'fit-report.json'))
 
+    def test_independent_layout_catalog_and_orientation_slots(self):
+        from composition_library import compositions
+        catalog = compositions()
+        self.assertEqual(len(catalog), 34)
+        self.assertEqual(len({row['family'] for row in catalog.values()}), 7)
+        for file in (GRAMMAR/'styles').glob('*.json'):
+            style = load_style(file.stem)
+            self.assertNotIn('composition', style)
+            self.assertFalse({'share', 'side', 'align'} & style['edition'].keys())
+        for axis, w, h in [('landscape', 340, 214), ('portrait', 214, 340)]:
+            frames = set()
+            for key, row in catalog.items():
+                plan = row[axis]
+                frames.add(tuple(plan['subject']))
+                with self.subTest(layout=key, axis=axis):
+                    for field in ('subject', 'motif', 'masthead', 'identity', 'caption'):
+                        if (field == 'masthead' and 'footer' in row) or (field == 'caption' and field not in plan):
+                            continue
+                        x, y, width, height = plan[field]
+                        self.assertGreaterEqual(min(x, y), 0)
+                        self.assertGreater(min(width, height), 0)
+                        self.assertLessEqual(x + width, w)
+                        self.assertLessEqual(y + height, h)
+            self.assertEqual(len(frames), 34)
+
+    def test_caption_keeps_all_type_below_the_picture_and_respects_fixed_share(self):
+        profile = dict(self.profile, socialLinks=[{'identifier': '@star'}])
+        for key in ('signature_footer', 'photo_caption', 'crest_bridge', 'ticket_footer'):
+            with self.subTest(key=key):
+                card, ir, _, report = self.make(key, '--composition', key, '--image-share', '80%',
+                                                '--style', 'hero_typography', profile=profile)
+                self.assertEqual(compile_design(ir), card)
+                face = card['front']
+                split = ir['faces']['front']['compositionSlots']['splitY']
+                self.assertAlmostEqual(split, face['canvasHeight']*.8, places=3)
+                text = [e for e in face['elements'] if e['type'] == 'text']
+                self.assertTrue(all(e['y'] >= split for e in text))
+                bindings = ['name', 'title']
+                if key in ('photo_caption', 'ticket_footer'):
+                    bindings.append('socialLinks[0].identifier')
+                self.assertCountEqual([e['binding'] for e in text], bindings)
+                hero = next(e for e in face['elements'] if e['type'] == 'image')
+                self.assertLessEqual(hero['y'] + hero['h'], split+.001)
+                if key != 'crest_bridge':
+                    self.assertAlmostEqual(hero['y'] + hero['h'], split, places=3)
+                selected = next(row for row in report['candidates']['front'] if row.get('selected'))
+                self.assertEqual(selected['parameters']['panel']['imageShare'], .8)
+
+    def test_caption_auto_keeps_both_people_and_has_explicit_option_conflicts(self):
+        card, ir, _, _ = self.make('pair-caption', '--composition', 'caption', '--partner', 'partner.png',
+                                   '--orientation', 'portrait', '--image-share', '.60', '--divider', 'wave',
+                                   '--framing', 'breakout')
+        plan = ir['faces']['front']['compositionSlots']
+        self.assertEqual(plan['divider'], 'wave')
+        self.assertLess(plan['subject'][0], plan['motif'][0])
+        people = [e for e in card['front']['elements'] if e['type'] == 'image']
+        self.assertEqual(len(people), 2)
+        self.assertTrue(all(e['y'] + e['h'] <= plan['splitY']+.001 for e in people))
+        self.assertTrue(any(len(e['style'].get('points', [])) > 60 for e in card['front']['elements']))
+        for flags in [('--composition', 'caption', '--subject-anchor', 'bottom'),
+                      ('--composition', 'ticket_footer', '--masthead', '春刊'),
+                      ('--composition', 'left_folio', '--divider', 'line')]:
+            with self.assertRaisesRegex(ValueError, 'caption|Caption'):
+                self.make('conflict', *flags)
+            self.assertFalse((self.root/'conflict').exists())
+
+    def test_caption_reflows_long_copy_without_changing_a_pinned_share(self):
+        profile = dict(self.profile, name='遥与初夏的风\n拍立得收藏计划', title='同好交流会与插画创作小组\n夏日特别场\n摄影与绘画分区\n现场工作人员',
+                       socialLinks=[{'identifier': '@summer.notes'}])
+        flags = ['--composition', 'photo_caption', '--style', 'scrapbook', '--orientation', 'portrait']
+        card, ir, _, _ = self.make('long-caption', *flags, profile=profile)
+        self.assertLess(ir['faces']['front']['compositionSlots']['imageShare'], .68)
+        text = [studio.resolve(e, profile) for e in card['front']['elements'] if e['type'] == 'text']
+        self.assertCountEqual(text, [profile['name'], profile['title'], '@summer.notes'])
+        with self.assertRaisesRegex(ValueError, 'front: no valid layout'):
+            self.make('pinned', *flags, '--image-share', '80%', profile=profile)
+        self.assertFalse((self.root/'pinned').exists())
+
+    def test_high_resolution_waist_with_soft_pixels_below_cut(self):
+        from card_subject import alpha_footprint
+        alpha = Image.new('L', (700, 1300))
+        draw = ImageDraw.Draw(alpha)
+        draw.rectangle((40, 20, 650, 1260), fill=255)
+        draw.rectangle((255, 1261, 260, 1263), fill=40)
+        self.assertTrue(alpha_footprint(alpha)[1])
+        draw.rectangle((280, 1261, 350, 1290), fill=255)
+        self.assertFalse(alpha_footprint(alpha)[1])
+
+    def test_changing_only_style_or_composition(self):
+        def make(style, key):
+            card, ir, _, report = self.make(style + key, '--style', style, '--composition', key)
+            picked = next(c for c in report['candidates']['front'] if c.get('selected'))
+            self.assertEqual(picked['parameters']['composition'], key)
+            self.assertEqual(ir['faces']['front']['composition'], key)
+            hero = next(e for e in card['front']['elements'] if e['id'] == 'front_hero')
+            return card, bounds(hero), ir['faces']['front']['compositionSlots']
+        first, left, slots = make('vinyl_sleeve', 'left_folio')
+        second, same, other = make('dual_character', 'left_folio')
+        third, right, _ = make('vinyl_sleeve', 'right_spine')
+        self.assertEqual(left, same)
+        self.assertEqual(slots, other)
+        self.assertNotEqual(first['front']['backgroundColor'], second['front']['backgroundColor'])
+        self.assertGreater(right[0], left[0])
+        self.assertEqual(first['back'], third['back'])
+
+    def test_auto_layout_and_explicit_pin_are_distinct(self):
+        card, ir, _, _ = self.make('auto', '--composition', 'auto', '--style', 'hero_typography')
+        self.assertIn('composition', ir['faces']['front'])
+        self.assertEqual(compile_design(ir), card)
+        _, previous, _, _ = self.make('edition', '--composition', 'edition', '--style', 'vinyl_sleeve')
+        self.assertNotIn('composition', previous['faces']['front'])
+        for option, flags in [('unknown_layout', []), ('left_folio', ['--classic'])]:
+            with self.assertRaisesRegex(ValueError, 'composition|classic'):
+                self.make('invalid', '--composition', option, *flags)
+            self.assertFalse((self.root/'invalid').exists())
+
+    def test_shared_layout_can_place_two_subjects_in_another_style(self):
+        card, _, _, _ = self.make('joint', '--style', 'cybercore', '--partner', 'partner.png',
+                                  '--composition', 'base_stage')
+        a, b = [e for e in card['front']['elements'] if e['type'] == 'image']
+        self.assertLessEqual(a['x'] + a['w'], b['x'])
+        self.assertNotEqual(a['fallback'], b['fallback'])
+
+    def test_edition_and_classic_versus_custom_masthead(self):
+        card, _, profile, report = self.make('folio', '--style', 'japanese_editorial', '--density', 'sparse',
+                                            '--masthead', '  春刊  ', '--orientation', 'portrait')
+        self.assertEqual(profile['name'], self.profile['name'])
+        for side in ('front', 'back'):
+            labels = [e for e in card[side]['elements'] if e['id'] == side + '_masthead']
+            self.assertEqual([e['fallback'] for e in labels], ['春刊'])
+            chosen = next(r for r in report['candidates'][side] if r.get('selected'))
+            self.assertIn('edition', chosen['parameters'].values())
+        _, _, _, report = self.make('legacy', '--style', 'japanese_editorial', '--classic')
+        for rows in report['candidates'].values():
+            self.assertFalse(any('edition' in row['parameters'].values() for row in rows))
+        with self.assertRaisesRegex(ValueError, 'masthead'):
+            self.make('blank', '--masthead', '   ')
+
+    def test_duet_uses_independent_faces_and_readable_shared_name(self):
+        profile = dict(self.profile, name='椿夏与闻夜', title='花艺设计 × 深夜电台')
+        for axis in ('landscape', 'portrait'):
+            card, _, _, report = self.make('pair-' + axis, '--style', 'dual_character', '--orientation', axis,
+                                          '--partner', 'partner.png', profile=profile)
+            chosen = next(row for row in report['candidates']['front'] if row.get('selected'))
+            self.assertEqual(chosen['parameters']['strategy'], 'edition')
+            a, b = [e for e in card['front']['elements'] if e['type'] == 'image']
+            if axis == 'portrait':
+                self.assertLessEqual(a['y'] + a['h'], b['y'])
+            else:
+                self.assertLessEqual(a['x'] + a['w'], b['x'])
+            self.assertEqual({a['id'], b['id']}, {'front_hero', 'front_partner'})
+
+    def test_free_polygon_uses_normalized_vertices_and_rejects_invalid_coordinates(self):
+        style = {'points': [[0, 1], {'x': .5, 'y': 0}, [1, 1]], 'color': 0xff445566}
+        layer = dict(id='hill', type='polygon', x=0, y=0, w=51, h=51, style=style)
+        im = studio.element_layer(layer, {}, self.root, 1, [])
+        self.assertEqual(im.getpixel((25, 2))[3], 255)
+        self.assertEqual(im.getpixel((2, 2))[3], 0)
+        style['points'][0][0] = -1
+        with self.assertRaisesRegex(ValueError, 'polygon'):
+            studio.element_layer(layer, {}, self.root, 1, [])
+
     def test_every_style_compiles_and_has_reviewed_editable_faces(self):
         surfaces = set()
         style_files = list((GRAMMAR/'styles').glob('*.json'))

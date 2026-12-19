@@ -2,11 +2,6 @@
   "id": "cybercore",
   "version": 1,
   "name": "Cybercore",
-  "composition": [
-    "offset_column",
-    "right_anchor",
-    "panoramic_header"
-  ],
   "hierarchy": {
     "subject": 0.44,
     "readability": 0.41,
@@ -36,5 +31,19 @@
     "safeMargin": 0.061,
     "gap": 0.029,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "scope",
+    "masthead": "TRACE",
+    "reverse": "split",
+    "palette": {
+      "background": "#091B20",
+      "reverse": "#061C21",
+      "ink": "#E0FFF6",
+      "muted": "#A9ECDC",
+      "accent": "#65F5BA",
+      "panel": "#184146",
+      "motif": "#3E9583"
+    }
   }
 }

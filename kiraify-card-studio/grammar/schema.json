@@ -7,7 +7,6 @@
     "id",
     "version",
     "name",
-    "composition",
     "hierarchy",
     "typography",
     "color",
@@ -180,6 +179,87 @@
           "maximum": 21
         }
       }
+    },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "motif",
+        "masthead",
+        "reverse"
+      ],
+      "properties": {
+        "motif": {
+          "enum": [
+            "portrait",
+            "folio",
+            "lace",
+            "marquee",
+            "journal",
+            "duet",
+            "orbit",
+            "window",
+            "scope",
+            "warp",
+            "vinyl",
+            "refraction",
+            "garden",
+            "landscape"
+          ]
+        },
+        "masthead": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 36
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "pair"
+          ]
+        },
+        "share": {
+          "type": "number",
+          "minimum": 0.44,
+          "maximum": 0.74
+        },
+        "reverse": {
+          "enum": [
+            "column",
+            "split",
+            "center",
+            "ticket",
+            "postcard",
+            "window"
+          ]
+        },
+        "palette": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "background",
+              "reverse",
+              "ink",
+              "muted",
+              "accent",
+              "panel",
+              "motif"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -187,5 +267,17 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$"
     }
-  }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "composition"
+      ]
+    },
+    {
+      "required": [
+        "edition"
+      ]
+    }
+  ]
 }

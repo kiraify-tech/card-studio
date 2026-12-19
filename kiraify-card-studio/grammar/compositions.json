@@ -1,0 +1,236 @@
+{
+  "left_folio": {
+    "name": "左图右刊",
+    "family": "分栏",
+    "description": "人物占左侧大栏，右栏依次排刊头与署名。",
+    "landscape": {"subject": [6, 7, 193, 201], "motif": [0, 0, 202, 214], "masthead": [215, 24, 112, 51], "identity": [216, 91, 111, 85], "align": "left", "rules": [[215, 83, 326, 83], [215, 187, 289, 187]]},
+    "portrait": {"subject": [8, 125, 198, 207], "motif": [0, 114, 214, 226], "masthead": [14, 16, 116, 33], "identity": [14, 53, 187, 54], "align": "left", "rules": [[15, 11, 199, 11], [148, 33, 199, 33]]}
+  },
+  "right_spine": {
+    "name": "右图书脊",
+    "family": "分栏",
+    "description": "用一条窄书脊隔开人物与靠边排齐的文字。",
+    "landscape": {"subject": [138, 6, 195, 202], "motif": [130, 0, 210, 214], "masthead": [17, 20, 91, 47], "identity": [14, 94, 95, 106], "align": "right", "rules": [[119, 0, 119, 214, 2], [111, 0, 111, 77], [33, 80, 109, 80]], "panels": [[0, 0, 9, 214]]},
+    "portrait": {"subject": [39, 12, 168, 188], "motif": [31, 0, 183, 210], "masthead": [47, 222, 147, 36], "identity": [41, 260, 155, 68], "align": "right", "rules": [[25, 0, 25, 340, 2], [32, 219, 32, 340]], "panels": [[0, 0, 15, 340]]}
+  },
+  "thirds": {
+    "name": "三分交点",
+    "family": "分栏",
+    "description": "人物落在右侧三分线，左上刊头与左下署名拉开。",
+    "landscape": {"subject": [137, 27, 177, 176], "motif": [158, 21, 160, 157], "masthead": [14, 15, 138, 52], "identity": [17, 127, 117, 74], "align": "left", "rules": [[17, 84, 84, 84], [17, 87, 48, 87], [327, 12, 327, 201]]},
+    "portrait": {"subject": [60, 84, 147, 168], "motif": [65, 76, 149, 159], "masthead": [14, 17, 157, 51], "identity": [14, 258, 181, 69], "align": "left", "rules": [[15, 81, 45, 81], [28, 98, 28, 240]]}
+  },
+  "triptych": {
+    "name": "三联画",
+    "family": "分栏",
+    "description": "刊头、人物和身份分别放入三栏，让人物占据中轴。",
+    "landscape": {"subject": [78, 16, 174, 182], "motif": [85, 0, 162, 214], "masthead": [9, 24, 51, 166], "identity": [260, 51, 70, 112], "align": "center", "rotation": -90, "rules": [[69, 8, 69, 206], [254, 8, 254, 206]]},
+    "portrait": {"subject": [12, 71, 190, 190], "motif": [0, 68, 214, 199], "masthead": [22, 14, 170, 45], "identity": [18, 272, 178, 57], "align": "center", "rules": [[9, 64, 205, 64], [9, 271, 205, 271]]}
+  },
+  "side_index": {
+    "name": "侧边索引",
+    "family": "分栏",
+    "description": "窄竖刊头、偏左主图和右下索引构成不等宽栏。",
+    "landscape": {"subject": [52, 9, 193, 196], "motif": [44, 0, 176, 214], "masthead": [8, 14, 28, 186], "identity": [245, 113, 84, 87], "align": "right", "rotation": -90, "rules": [[39, 8, 39, 206], [249, 104, 327, 104], [249, 99, 327, 99], [310, 13, 310, 86, 2]]},
+    "portrait": {"subject": [45, 7, 164, 211], "motif": [46, 0, 168, 224], "masthead": [8, 16, 29, 189], "identity": [46, 244, 151, 81], "align": "left", "rotation": -90, "rules": [[40, 8, 40, 327], [47, 237, 201, 237]]}
+  },
+  "axis_crown": {
+    "name": "中轴冠题",
+    "family": "中轴",
+    "description": "刊头居上，主体与落款沿中央纵轴排列。",
+    "landscape": {"subject": [88, 40, 164, 117], "motif": [69, 39, 202, 119], "masthead": [80, 6, 180, 32], "identity": [48, 160, 244, 49], "align": "center", "rules": [[16, 24, 86, 24], [254, 24, 324, 24]]},
+    "portrait": {"subject": [10, 62, 194, 201], "motif": [0, 57, 214, 205], "masthead": [24, 10, 166, 44], "identity": [16, 267, 182, 65], "align": "center", "rules": [[9, 30, 30, 30], [184, 30, 205, 30]]}
+  },
+  "axis_wings": {
+    "name": "双翼舞台",
+    "family": "中轴",
+    "description": "人物贯穿中央，两侧文字沿水平中线对望。",
+    "landscape": {"subject": [84, 7, 172, 200], "motif": [85, 0, 168, 214], "masthead": [9, 76, 70, 52], "identity": [261, 54, 70, 109], "align": "center", "rules": [[15, 67, 69, 67], [15, 138, 69, 138], [269, 48, 323, 48], [269, 165, 323, 165]]},
+    "portrait": {"subject": [15, 75, 184, 191], "motif": [0, 79, 214, 182], "masthead": [10, 11, 129, 57], "identity": [69, 270, 134, 62], "align": "right", "mastheadAlign": "left", "rules": [[150, 41, 201, 41], [12, 298, 62, 298]]}
+  },
+  "base_stage": {
+    "name": "台座落款",
+    "family": "中轴",
+    "description": "大人物立在宽台座上，刊名、姓名和身份沿底边并列。",
+    "landscape": {"subject": [49, 5, 242, 154], "motif": [0, 0, 340, 159], "masthead": [15, 168, 111, 37], "identity": [138, 164, 97, 44], "align": "center", "caption": [244, 170, 80, 35], "rules": [[0, 160, 340, 160, 2], [132, 169, 132, 206], [238, 169, 238, 206]]},
+    "portrait": {"subject": [7, 12, 200, 209], "motif": [0, 0, 214, 225], "masthead": [16, 237, 182, 34], "identity": [16, 274, 182, 58], "align": "center", "rules": [[0, 227, 214, 227, 2], [20, 271, 194, 271]]}
+  },
+  "sky_band": {
+    "name": "顶栏横幅",
+    "family": "中轴",
+    "description": "身份和刊名排成顶栏，下方宽画幅留给人物动作。",
+    "landscape": {"subject": [73, 58, 194, 151], "motif": [0, 55, 340, 159], "masthead": [194, 7, 132, 40], "identity": [12, 6, 91, 43], "align": "left", "caption": [109, 8, 78, 40], "mastheadAlign": "right", "rules": [[0, 53, 340, 53, 2], [101, 10, 101, 43]]},
+    "portrait": {"subject": [7, 107, 200, 224], "motif": [0, 102, 214, 238], "masthead": [14, 9, 186, 41], "identity": [12, 52, 93, 43], "align": "center", "caption": [112, 53, 90, 41], "rules": [[0, 100, 214, 100, 2], [107, 58, 107, 91]]}
+  },
+  "gatefold": {
+    "name": "双折门",
+    "family": "中轴",
+    "description": "左右窄边包围主体，刊头与身份分居卡面两端。",
+    "landscape": {"subject": [70, 12, 186, 190], "motif": [58, 9, 207, 196], "masthead": [13, 14, 37, 186], "identity": [266, 28, 65, 102], "align": "center", "caption": [265, 140, 67, 59], "rotation": -90, "rules": [[56, 0, 56, 214, 1.7], [265, 0, 265, 214, 1.7], [273, 135, 332, 135]]},
+    "portrait": {"subject": [37, 34, 170, 213], "motif": [35, 0, 179, 252], "masthead": [6, 25, 24, 199], "identity": [12, 263, 93, 62], "align": "center", "caption": [110, 264, 93, 63], "rotation": -90, "rules": [[32, 0, 32, 252], [0, 252, 214, 252, 2], [108, 263, 108, 326]]}
+  },
+  "ascending": {
+    "name": "上升对角",
+    "family": "动势",
+    "description": "人物向右上跃起，左下署名压住重心。",
+    "landscape": {"subject": [139, 5, 194, 181], "motif": [162, 0, 178, 168], "masthead": [14, 84, 116, 43], "identity": [14, 134, 121, 68], "align": "left", "rules": [[0, 81, 184, 0, 1.6], [162, 214, 340, 136, 1.6]], "panels": [[[0, 0], [141, 0], [0, 62]]]},
+    "portrait": {"subject": [32, 8, 175, 184], "motif": [52, 0, 162, 174], "masthead": [15, 201, 159, 44], "identity": [14, 251, 176, 77], "align": "left", "rules": [[0, 191, 56, 165], [131, 223, 214, 177, 1.6]], "panels": [[[0, 0], [64, 0], [0, 104]]]}
+  },
+  "descending": {
+    "name": "下落对角",
+    "family": "动势",
+    "description": "人物靠左下，右上形成紧凑的文字块。",
+    "landscape": {"subject": [5, 36, 171, 173], "motif": [0, 58, 164, 156], "masthead": [178, 10, 144, 44], "identity": [190, 61, 133, 69], "align": "right", "rules": [[0, 23, 165, 5, 1.5], [175, 192, 340, 142, 2]], "panels": [[[167, 214], [340, 156], [340, 214]]]},
+    "portrait": {"subject": [6, 142, 175, 192], "motif": [0, 164, 168, 176], "masthead": [37, 11, 164, 45], "identity": [55, 60, 145, 68], "align": "right", "rules": [[0, 149, 58, 122, 1.5], [170, 340, 214, 256, 1.8]], "panels": [[[0, 0], [28, 0], [0, 76]]]}
+  },
+  "cross_corner": {
+    "name": "对角夹角",
+    "family": "动势",
+    "description": "主图夹在左上刊头与右下署名之间，视线穿过卡面。",
+    "landscape": {"subject": [88, 18, 164, 181], "motif": [99, 31, 141, 152], "masthead": [10, 9, 95, 43], "identity": [249, 121, 80, 82], "align": "right", "mastheadAlign": "left", "rules": [[8, 62, 77, 62], [8, 62, 8, 102], [264, 112, 331, 112], [331, 76, 331, 112]], "panels": [[[340, 0], [242, 0], [340, 73]]]},
+    "portrait": {"subject": [21, 67, 172, 186], "motif": [30, 76, 154, 165], "masthead": [12, 12, 142, 43], "identity": [65, 259, 136, 70], "align": "right", "mastheadAlign": "left", "rules": [[8, 60, 79, 60], [122, 256, 206, 256]], "panels": [[[214, 0], [160, 0], [214, 52]]]}
+  },
+  "speed_trail": {
+    "name": "连续追影",
+    "family": "动势",
+    "description": "两道浅色动作残影向左展开，主图完整留在最前。",
+    "landscape": {"subject": [77, 11, 166, 193], "motif": [0, 0, 218, 214], "masthead": [243, 25, 88, 48], "identity": [244, 104, 86, 92], "align": "left", "rules": [[242, 84, 330, 84, 2], [242, 90, 302, 90]], "echo": [[-68, -8, 0.19], [-34, -4, 0.37]]},
+    "portrait": {"subject": [56, 92, 151, 198], "motif": [0, 73, 214, 201], "masthead": [13, 13, 183, 44], "identity": [10, 279, 194, 53], "align": "center", "rules": [[12, 62, 202, 62]], "echo": [[-50, -9, 0.2], [-25, -4, 0.38]]}
+  },
+  "slope": {
+    "name": "斜坡破框",
+    "family": "动势",
+    "description": "斜带横贯画面，人物跨出底图，刊头与落款沿坡错开。",
+    "landscape": {"subject": [99, 7, 191, 200], "motif": [142, 45, 143, 138], "masthead": [14, 10, 108, 41], "identity": [14, 116, 83, 84], "align": "left", "rules": [[4, 94, 132, 53, 1.8], [255, 166, 340, 139, 1.8]], "panels": [[[0, 104], [340, 0], [340, 104], [0, 208]]]},
+    "portrait": {"subject": [8, 69, 195, 200], "motif": [36, 105, 135, 144], "masthead": [13, 12, 177, 42], "identity": [23, 271, 177, 60], "align": "right", "rules": [[0, 118, 214, 42], [0, 306, 70, 283]], "panels": [[[0, 130], [214, 55], [214, 232], [0, 306]]]}
+  },
+  "aperture": {
+    "name": "圆形取景",
+    "family": "取景",
+    "description": "圆形大框限定视觉中心，外侧上下分置刊头与落款。",
+    "landscape": {"subject": [18, 21, 163, 172], "motif": [28, 33, 144, 148], "masthead": [213, 14, 113, 43], "identity": [214, 132, 113, 70], "align": "left", "rules": [[211, 104, 325, 104]], "panels": [["ring", 101, 107, 96], ["ring", 101, 107, 100]]},
+    "portrait": {"subject": [20, 100, 174, 164], "motif": [31, 110, 152, 144], "masthead": [19, 19, 165, 39], "identity": [15, 275, 184, 57], "align": "center", "panels": [["ring", 107, 168, 99], ["ring", 107, 168, 103]]}
+  },
+  "breakout": {
+    "name": "越界相框",
+    "family": "取景",
+    "description": "人物大于背景画框，手脚伸进留白。",
+    "landscape": {"subject": [111, 5, 217, 204], "motif": [149, 52, 126, 112], "masthead": [13, 19, 98, 39], "identity": [14, 77, 94, 87], "align": "left", "rules": [[14, 183, 104, 183, 2], [14, 190, 62, 190]], "panels": [["frame", 139, 42, 146, 132]]},
+    "portrait": {"subject": [5, 54, 204, 212], "motif": [42, 101, 129, 128], "masthead": [13, 10, 187, 39], "identity": [16, 269, 182, 64], "align": "center", "panels": [["frame", 31, 90, 151, 150]]}
+  },
+  "contact_strip": {
+    "name": "底片连格",
+    "family": "取景",
+    "description": "三个连续画格以浅色复像引出主角，下方保留整行资料。",
+    "landscape": {"subject": [218, 14, 112, 130], "motif": [212, 6, 124, 145], "masthead": [11, 161, 113, 44], "identity": [131, 155, 95, 53], "align": "center", "caption": [235, 158, 93, 49], "rules": [[110, 8, 110, 149], [214, 8, 214, 149], [7, 153, 333, 153, 1.5], [128, 165, 128, 200]], "panels": [["frame", 6, 6, 328, 143]], "echo": [[-207, 0, 0.28], [-104, 0, 0.56]]},
+    "portrait": {"subject": [94, 223, 98, 104], "motif": [91, 219, 109, 114], "masthead": [15, 16, 47, 177], "identity": [10, 221, 62, 104], "align": "center", "rules": [[89, 112, 198, 112], [89, 217, 198, 217], [10, 207, 72, 207]], "panels": [["frame", 77, 6, 130, 328], ["perforation", 82, 9, 319], ["perforation", 200, 9, 319]], "echo": [[0, -208, 0.28], [0, -104, 0.55]], "rotation": -90}
+  },
+  "inner_mat": {
+    "name": "留边装裱",
+    "family": "取景",
+    "description": "人物缩进宽白边，签名在框外独立成栏。",
+    "landscape": {"subject": [36, 36, 138, 141], "motif": [26, 26, 158, 162], "masthead": [210, 54, 113, 39], "identity": [211, 99, 111, 75], "align": "center", "rules": [[215, 45, 319, 45], [215, 181, 319, 181]], "panels": [["frame", 10, 10, 190, 194], ["frame", 15, 15, 180, 184]]},
+    "portrait": {"subject": [36, 38, 143, 146], "motif": [25, 26, 164, 169], "masthead": [20, 222, 174, 39], "identity": [16, 264, 182, 63], "align": "center", "panels": [["frame", 9, 10, 196, 201], ["frame", 14, 15, 186, 191]]}
+  },
+  "ticket_stub": {
+    "name": "撕口副券",
+    "family": "取景",
+    "description": "以虚线隔开窄副券，竖向刊头与主票的姓名相互独立。",
+    "landscape": {"subject": [8, 13, 166, 187], "motif": [0, 0, 170, 214], "masthead": [291, 12, 38, 190], "identity": [181, 23, 85, 91], "align": "center", "caption": [181, 126, 85, 66], "rotation": 90, "rules": [[182, 119, 265, 119]], "panels": [["perforation", 278, 2, 210]]},
+    "portrait": {"subject": [10, 11, 188, 182], "motif": [0, 0, 214, 196], "masthead": [14, 276, 186, 47], "identity": [11, 201, 97, 53], "align": "center", "caption": [113, 201, 91, 53], "panels": [["perforation", 2, 264, 210, "x"]]}
+  },
+  "quiet_seal": {
+    "name": "角落小印",
+    "family": "留白",
+    "description": "缩小图像置于右下角，左侧文字舒展，大面积保留纸色。",
+    "landscape": {"subject": [207, 81, 113, 115], "motif": [200, 72, 130, 132], "masthead": [18, 12, 175, 59], "identity": [19, 90, 153, 75], "align": "left", "rules": [[18, 80, 103, 80], [19, 192, 78, 192, 2]]},
+    "portrait": {"subject": [70, 183, 128, 134], "motif": [61, 178, 147, 147], "masthead": [16, 18, 179, 52], "identity": [16, 93, 141, 72], "align": "left", "rules": [[16, 82, 97, 82], [16, 300, 44, 300, 2]]}
+  },
+  "bookplate": {
+    "name": "藏书签",
+    "family": "留白",
+    "description": "小幅居中图与侧边书签构成长短对照。",
+    "landscape": {"subject": [96, 35, 135, 140], "motif": [89, 32, 151, 151], "masthead": [11, 34, 60, 146], "identity": [245, 58, 86, 100], "align": "center", "rotation": -90, "rules": [[77, 0, 77, 214, 2], [82, 0, 82, 214], [249, 46, 325, 46], [249, 169, 325, 169]], "panels": [[0, 0, 74, 214]]},
+    "portrait": {"subject": [45, 76, 123, 121], "motif": [39, 72, 136, 133], "masthead": [30, 16, 154, 42], "identity": [27, 224, 160, 81], "align": "center", "rules": [[70, 317, 144, 317, 2], [78, 324, 136, 324]], "panels": [[0, 0, 214, 65]]}
+  },
+  "headline": {
+    "name": "巨型刊头",
+    "family": "留白",
+    "description": "刊头先占据大半版心，人物与姓名错落在相对的角落。",
+    "landscape": {"subject": [192, 66, 138, 139], "motif": [193, 79, 135, 135], "masthead": [9, 3, 243, 72], "identity": [18, 119, 161, 82], "align": "left", "rules": [[16, 101, 179, 101, 1.6]]},
+    "portrait": {"subject": [58, 114, 151, 141], "motif": [76, 119, 138, 138], "masthead": [9, 12, 195, 82], "identity": [13, 264, 183, 66], "align": "left", "rules": [[13, 101, 199, 101, 1.6], [14, 111, 71, 111]]}
+  },
+  "low_horizon": {
+    "name": "低地平线",
+    "family": "留白",
+    "description": "将画面压低，在地平线两端分配人物与落款。",
+    "landscape": {"subject": [13, 70, 140, 134], "motif": [0, 87, 162, 127], "masthead": [161, 18, 165, 49], "identity": [180, 123, 145, 74], "align": "right", "rules": [[0, 82, 340, 82, 1.6], [166, 189, 166, 204, 2]]},
+    "portrait": {"subject": [6, 169, 166, 166], "motif": [0, 176, 179, 164], "masthead": [32, 14, 166, 44], "identity": [24, 69, 174, 77], "align": "right", "rules": [[0, 159, 214, 159, 1.6], [189, 177, 189, 294]]}
+  },
+  "margin_note": {
+    "name": "页边批注",
+    "family": "留白",
+    "description": "图像悬在左上，身份压至右下，用引线连接两区。",
+    "landscape": {"subject": [12, 12, 145, 139], "motif": [6, 5, 151, 149], "masthead": [169, 19, 149, 45], "identity": [184, 124, 141, 78], "align": "right", "rules": [[64, 169, 136, 169], [136, 169, 188, 104], [188, 104, 322, 104], [318, 100, 326, 108]]},
+    "portrait": {"subject": [9, 8, 147, 145], "motif": [0, 0, 153, 156], "masthead": [48, 174, 151, 36], "identity": [29, 242, 170, 82], "align": "right", "rules": [[8, 189, 23, 189], [23, 189, 70, 226], [70, 226, 200, 226]]}
+  },
+  "l_frame": {
+    "name": "L 形围合",
+    "family": "编排",
+    "description": "竖刊头和横向署名沿两条相邻的边围合主图。",
+    "landscape": {"subject": [116, 8, 187, 147], "motif": [64, 0, 276, 154], "masthead": [9, 9, 42, 192], "identity": [73, 159, 126, 49], "align": "center", "caption": [209, 160, 121, 48], "rotation": -90, "rules": [[56, 0, 56, 214, 2], [56, 155, 340, 155, 2], [203, 162, 203, 207]]},
+    "portrait": {"subject": [47, 17, 162, 195], "motif": [42, 0, 172, 225], "masthead": [6, 11, 31, 209], "identity": [14, 244, 186, 82], "align": "center", "rotation": -90, "rules": [[41, 0, 41, 225, 1.7], [0, 225, 214, 225, 1.7]]}
+  },
+  "mosaic": {
+    "name": "模块拼版",
+    "family": "编排",
+    "description": "以宽窄方格分别容纳人物、刊头、姓名与身份。",
+    "landscape": {"subject": [152, 16, 176, 182], "motif": [144, 7, 189, 200], "masthead": [11, 12, 122, 57], "identity": [12, 83, 120, 65], "align": "center", "caption": [12, 162, 120, 38], "rules": [[139, 6, 139, 208, 1.4], [7, 76, 139, 76], [7, 155, 139, 155]], "panels": [["frame", 6, 6, 328, 202], [7, 77, 130, 77]]},
+    "portrait": {"subject": [12, 83, 190, 179], "motif": [6, 75, 202, 197], "masthead": [12, 11, 190, 55], "identity": [10, 279, 94, 48], "align": "center", "caption": [111, 277, 93, 53], "rules": [[6, 72, 208, 72], [6, 274, 208, 274], [107, 274, 107, 334]], "panels": [["frame", 6, 6, 202, 328], [6, 275, 100, 57]]}
+  },
+  "stacked_sheets": {
+    "name": "叠页错位",
+    "family": "编排",
+    "description": "稿纸向左上错开，人物贴近纸边，资料留在右侧。",
+    "landscape": {"subject": [23, 20, 173, 183], "motif": [24, 25, 177, 180], "masthead": [214, 38, 112, 44], "identity": [216, 97, 110, 90], "align": "left", "rules": [[216, 90, 327, 90]], "panels": [[6, 5, 177, 180], ["frame", 15, 15, 176, 181]]},
+    "portrait": {"subject": [28, 22, 173, 179], "motif": [27, 27, 179, 180], "masthead": [12, 215, 186, 43], "identity": [14, 263, 184, 64], "align": "left", "rules": [[10, 259, 201, 259]], "panels": [[7, 6, 176, 179], ["frame", 16, 16, 177, 181]]}
+  },
+  "zigzag": {
+    "name": "折线导读",
+    "family": "编排",
+    "description": "刊头在左上，人物偏右居中，署名与身份分置折线的两端。",
+    "landscape": {"subject": [139, 22, 162, 155], "motif": [130, 13, 170, 172], "masthead": [12, 12, 123, 52], "identity": [13, 115, 109, 63], "align": "left", "caption": [220, 184, 109, 24], "rules": [[14, 76, 108, 76], [108, 76, 123, 185], [123, 185, 207, 185], [310, 22, 326, 22, 2]]},
+    "portrait": {"subject": [50, 67, 152, 166], "motif": [56, 74, 158, 162], "masthead": [14, 15, 180, 43], "identity": [14, 245, 149, 53], "align": "left", "caption": [94, 304, 104, 24], "rules": [[15, 67, 36, 67], [36, 67, 24, 237], [24, 237, 110, 237]]}
+  },
+  "center_ribbon": {
+    "name": "穿心横带",
+    "family": "编排",
+    "description": "一条横带贯穿画面。人物在左侧越出色块，右侧姓名落在带内。",
+    "landscape": {"subject": [13, 5, 200, 204], "motif": [36, 28, 154, 161], "masthead": [217, 8, 113, 41], "identity": [219, 71, 111, 72], "align": "center", "caption": [220, 161, 109, 38], "rules": [[0, 57, 340, 57, 1.4], [0, 155, 340, 155, 1.4]], "panels": [[0, 61, 340, 91]]},
+    "portrait": {"subject": [6, 57, 202, 212], "motif": [31, 77, 152, 160], "masthead": [13, 9, 188, 42], "identity": [14, 271, 186, 61], "align": "center", "rules": [[0, 103, 214, 103], [0, 236, 214, 236]], "panels": [[0, 107, 214, 125]]}
+  },
+  "signature_footer": {
+    "name": "留白签名", "family": "上图下文", "footer": "signature",
+    "description": "上方主图越出装饰框，下方居中签名，横线跟随字宽。",
+    "landscape": {"imageShare": 0.70, "inset": 14, "divider": "seamless", "framing": "breakout", "align": "center"},
+    "portrait": {"imageShare": 0.75, "inset": 13, "divider": "seamless", "framing": "breakout", "align": "center"}
+  },
+  "photo_caption": {
+    "name": "相纸题注", "family": "上图下文", "footer": "photo",
+    "description": "留出相纸白边，框下左对齐姓名和身份，有账号时单列。",
+    "landscape": {"imageShare": 0.65, "inset": 11, "divider": "seamless", "framing": "contained", "align": "left"},
+    "portrait": {"imageShare": 0.68, "inset": 12, "divider": "seamless", "framing": "contained", "align": "left"}
+  },
+  "crest_bridge": {
+    "name": "跨线徽章", "family": "上图下文", "footer": "crest",
+    "description": "徽章跨过图文分界，人物与下方身份都为徽章留出空间。",
+    "landscape": {"imageShare": 0.66, "inset": 0, "divider": "line", "framing": "contained", "align": "center"},
+    "portrait": {"imageShare": 0.69, "inset": 0, "divider": "line", "framing": "contained", "align": "center"}
+  },
+  "ticket_footer": {
+    "name": "应援票根", "family": "上图下文", "footer": "ticket",
+    "description": "上方铺开人物，票根内分列署名、身份和可选账号。",
+    "landscape": {"imageShare": 0.68, "inset": 0, "divider": "seamless", "framing": "contained", "align": "left"},
+    "portrait": {"imageShare": 0.72, "inset": 0, "divider": "seamless", "framing": "contained", "align": "left"}
+  }
+}

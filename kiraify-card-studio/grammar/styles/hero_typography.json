@@ -2,11 +2,6 @@
   "id": "hero_typography",
   "version": 1,
   "name": "人物大字报",
-  "composition": [
-    "center_stage",
-    "left_anchor",
-    "right_anchor"
-  ],
   "hierarchy": {
     "subject": 0.5,
     "readability": 0.36,
@@ -36,5 +31,19 @@
     "safeMargin": 0.052,
     "gap": 0.025,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "portrait",
+    "masthead": "POSTER",
+    "reverse": "column",
+    "palette": {
+      "background": "#FA583C",
+      "reverse": "#262126",
+      "ink": "#241F23",
+      "muted": "#402523",
+      "accent": "#FDECBE",
+      "panel": "#F77743",
+      "motif": "#FFE9C8"
+    }
   }
 }

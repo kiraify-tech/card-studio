@@ -2,11 +2,6 @@
   "id": "acid_graphics",
   "version": 1,
   "name": "Acid Graphics",
-  "composition": [
-    "left_anchor",
-    "panoramic_header",
-    "right_anchor"
-  ],
   "hierarchy": {
     "subject": 0.44,
     "readability": 0.41,
@@ -36,5 +31,19 @@
     "safeMargin": 0.061,
     "gap": 0.029,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "warp",
+    "masthead": "ACID",
+    "reverse": "ticket",
+    "palette": {
+      "background": "#D9FF38",
+      "reverse": "#D7FB45",
+      "ink": "#151A0C",
+      "muted": "#27310E",
+      "accent": "#181B10",
+      "panel": "#D6F545",
+      "motif": "#6B8724"
+    }
   }
 }

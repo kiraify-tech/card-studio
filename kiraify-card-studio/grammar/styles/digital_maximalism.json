@@ -2,11 +2,6 @@
   "id": "digital_maximalism",
   "version": 1,
   "name": "Digital Maximalism",
-  "composition": [
-    "left_anchor",
-    "offset_column",
-    "inset_portrait"
-  ],
   "hierarchy": {
     "subject": 0.48,
     "readability": 0.41,
@@ -36,5 +31,19 @@
     "safeMargin": 0.061,
     "gap": 0.029,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "window",
+    "masthead": "POP!",
+    "reverse": "window",
+    "palette": {
+      "background": "#392597",
+      "reverse": "#352681",
+      "ink": "#FFFEEC",
+      "muted": "#F0EAFF",
+      "accent": "#FF86C2",
+      "panel": "#8D6BFF",
+      "motif": "#9AFAE0"
+    }
   }
 }

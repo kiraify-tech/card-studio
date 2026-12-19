@@ -2,11 +2,6 @@
   "id": "scrapbook",
   "version": 1,
   "name": "拼贴手账",
-  "composition": [
-    "left_anchor",
-    "offset_column",
-    "inset_portrait"
-  ],
   "hierarchy": {
     "subject": 0.42,
     "readability": 0.36,
@@ -35,5 +30,19 @@
     "safeMargin": 0.052,
     "gap": 0.025,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "journal",
+    "masthead": "Notes",
+    "reverse": "postcard",
+    "palette": {
+      "background": "#F5EBDD",
+      "reverse": "#F7EED8",
+      "ink": "#36261B",
+      "muted": "#4D3727",
+      "accent": "#9B4532",
+      "panel": "#E7CAA1",
+      "motif": "#719277"
+    }
   }
 }

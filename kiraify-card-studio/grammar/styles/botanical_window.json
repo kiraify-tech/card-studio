@@ -1,0 +1,49 @@
+{
+  "id": "botanical_window",
+  "version": 1,
+  "name": "植物花窗",
+  "hierarchy": {
+    "subject": 0.37,
+    "readability": 0.36,
+    "balance": 0.16
+  },
+  "typography": "gallery",
+  "color": "P037",
+  "material": "soft_paper",
+  "decoration": {
+    "motif": "botanical_arch",
+    "optional": [
+      "pearl_chain",
+      "open_frame",
+      "diamond_seal"
+    ],
+    "maxGroups": 4
+  },
+  "content": {
+    "backLayout": "centered_note",
+    "frontFields": [
+      "name",
+      "character",
+      "title"
+    ]
+  },
+  "constraints": {
+    "safeMargin": 0.052,
+    "gap": 0.025,
+    "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "garden",
+    "masthead": "Folia",
+    "reverse": "center",
+    "palette": {
+      "background": "#F2F2D9",
+      "reverse": "#134F42",
+      "ink": "#143E30",
+      "muted": "#345641",
+      "accent": "#AC522A",
+      "panel": "#9BC49E",
+      "motif": "#37765B"
+    }
+  }
+}

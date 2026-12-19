@@ -1,6 +1,6 @@
 ---
 name: kiraify-card-studio
-description: 免费制作、复刻和修改可编辑的 Kiraify 双面名片。支持设计语法、素材处理、手绘角色、可换图印刷模板与分层校样，可输出 json_card_v1、PNG 和 V2 视差草稿。连接 Kiraify 后可提交名片导入草稿。
+description: 按人物与主题选构图，支持上图下文与破框取景，逐层设计镭射、玻璃、反光和景深。免费制作、复刻和修改可编辑的 Kiraify 双面名片。支持设计语法、素材处理、手绘角色、可换图印刷模板与分层校样，可输出 json_card_v1、PNG 和 V2 视差草稿。连接 Kiraify 后可提交名片导入草稿。
 license: Apache-2.0
 ---
 
@@ -21,6 +21,8 @@ license: Apache-2.0
 
 ## 选择工作方式
 
+- **按人物选构图或逐层加材质**　先读[按主题构图和逐层用光](references/optical-layouts.md)。用 `compose --theme` 自动选通用语法，或用 `print-card --style auto --theme` 做带材质的双面分层稿。复核取景、文字净区与左右倾斜效果。
+- **构图与设计语法**　从[34 种构图](references/compositions.md)选空间布局，从[14 套语法](references/design-grammar.md)选字体、配色、图案与背面。要求图在上、字在下时，按[上图下文](references/compositions.md#上图下文)用 `compose --composition caption`，或指定四种下栏之一。对照时沿用同一份人物资料和立绘，固定一项只换另一项。横版和竖版分别渲染，核对 `fit-report.json` 中选中的 `parameters.composition`。
 - **全新制作**：先从需求中提取人物、姓名、文案、场景与素材，按[设计语法](references/design-grammar.md)选组合并运行 `compose`。用户点名预设或希望混搭已有正反面时，按[模板与排版](references/design-system.md)使用 22 套预设。自定义尺寸沿用自由设计流程。信息不完整时用明确的示例文案，不捏造用户的电话、公司或网址。
 - **上传图复刻**：用户图是布局和文字的依据。读 [references/reconstruction.md](references/reconstruction.md)，先看图、裁正卡面，再重建图层。只有一面时，把补充设计的背面记作 `inferred`，不能声称复刻了未提供的背面。
 - **参考图改编或分层设计**　读[分层设计与校样](references/layered-design.md)，区分参考元素和新创作内容，安排可编辑文字与独立图层。

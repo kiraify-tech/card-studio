@@ -193,7 +193,12 @@ class GrammarSolver:
                    'readingRoom': round(reserve, 3), 'textFit': round(legibility, 3)}
         return metrics, score
 
-    def front(self, strategy, adjustment, scale, plate=False):
+    def front(self, strategy, adjustment, scale, plate=False, composition=None, panel=None):
+        if composition:
+            from composition_library import compose_front
+            return compose_front(self, composition, scale, plate, panel)
+        if strategy == 'edition':
+            return self.edition.front(adjustment, scale)
         w, h = self.canvas
         m, gap = self.margin, self.gap
         comp = self.modules['compositions'][strategy]
@@ -270,6 +275,8 @@ class GrammarSolver:
         return scene, score
 
     def back(self, layout, fields, qr_binding, qr_extra, band, plate):
+        if layout == 'edition':
+            return self.edition.back(fields, qr_binding)
         w, h = self.canvas
         m, gap = self.margin, self.gap
         header = (0, 0, w, h*band)

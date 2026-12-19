@@ -44,11 +44,22 @@ python3 -m venv .venv
 
 Windows では仮想環境の Python として `.venv\Scripts\python.exe` を使います。表面、裏面、両面を並べたプレビュー、レイアウトレポートが生成されます。
 
+## イラストの下に文字を配置する
+
+[34 種類のレイアウト](kiraify-card-studio/references/compositions.md)と 14 種類のデザインを自由に組み合わせられます。`--composition caption` を指定すると、表面の文字をすべてイラストの下に配置する 4 種類のレイアウトから自動で選びます。
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py compose \
+  --profile kiraify-card-studio/assets/examples/sketchbook/skate_notes.json \
+  --orientation portrait --style scrapbook --composition photo_caption \
+  --image-share 70% --divider wave --framing breakout --out output/photo-wave
+```
+
 ## 手描き風の名刺を試す
 
 ![手描き風の名刺の作例 6 点](examples/sketchbook.png)
 
-両面印刷用のレイアウト 10 種と ImageGen で作成した架空のキャラクター 6 人を同梱しています。依存パッケージをインストールし、リポジトリのルートで以下を実行します。
+両面印刷用のレイアウト 14 種と ImageGen で作成した架空のキャラクター 6 人を同梱しています。依存パッケージをインストールし、リポジトリのルートで以下を実行します。
 
 ```sh
 .venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide

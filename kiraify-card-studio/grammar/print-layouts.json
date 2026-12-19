@@ -64,5 +64,9 @@
     "ink": "#173D39", "paper": "#F6F1DC", "accent": "#BD4831",
     "front": "duotone", "back": "duotone", "depth": 0.2,
     "appPrint": {"front": {"framing": "full"}, "back": {"framing": "portrait"}}
-  }
+  },
+  "sound_press": {"name":"黑胶声场","orientation":"landscape","framing":"唱片沟纹与圆形肖像 · 反面曲目单","ink":"#211D21","paper":"#FBEADA","accent":"#D84022","front":"duotone","back":"halftone","depth":0.22,"appPrint":{"front":{"framing":"portrait","paper":"#FFE8BE"},"back":{"framing":"portrait"}},"grammar":"vinyl_sleeve","finishes":{"front":"specular","back":"holographic"},"category":"illustration","tags":["黑胶声场","唱片封套","双面","分层","人物","横版"]},
+  "prism_stage": {"name":"棱镜舞台","orientation":"landscape","framing":"斜切光谱与伸展全身像 · 反面舞台票根","ink":"#F8F6FF","paper":"#17143A","accent":"#91F4EE","front":"sticker","back":"duotone","depth":0.22,"appPrint":{"front":{"framing":"full","paper":"#E0D8FF"},"back":{"framing":"portrait","ink":"#17143A","paper":"#F8F6FF"}},"grammar":"prismatic_light","finishes":{"front":"holographic","back":"glass"},"category":"illustration","tags":["棱镜舞台","棱镜光谱","双面","分层","人物","横版"]},
+  "glass_house": {"name":"琉璃花房","orientation":"portrait","framing":"彩玻璃穹顶与肖像 · 反面植物标本签","ink":"#103F38","paper":"#EBF1D9","accent":"#CA762C","front":"sticker","back":"engraving","depth":0.22,"appPrint":{"front":{"framing":"portrait"},"back":{"framing":"portrait"}},"grammar":"botanical_window","finishes":{"front":"glass","back":"specular"},"category":"illustration","tags":["琉璃花房","植物花窗","双面","分层","人物","竖版"]},
+  "lunar_gate": {"name":"月影回廊","orientation":"portrait","framing":"绛红圆月与山峦 · 反面流云题记","ink":"#3E212A","paper":"#F7E7C9","accent":"#C33628","front":"duotone","back":"duotone","depth":0.22,"appPrint":{"front":{"framing":"full","paper":"#FFE4BA"},"back":{"framing":"portrait"}},"grammar":"moonlit_scroll","finishes":{"front":"depth_blur","back":"glass"},"category":"illustration","tags":["月影回廊","月下长卷","双面","分层","人物","竖版"]}
 }

@@ -98,7 +98,7 @@ class PrintTests(unittest.TestCase):
         self.assertEqual(set(spec), set(LAYOUTS))
         self.assertIn('printLayouts', self.cli('grammars'))
         self.assertEqual({k for k,s in spec.items() if s['orientation']=='portrait'},
-                         {'star_atlas','bookplate','camellia_letter','bamboo_path'})
+                         {'star_atlas','bookplate','camellia_letter','bamboo_path','glass_house','lunar_gate'})
         drawn = {'orange_soda','tide_journal','midnight_cat','skate_notes',
                  'camellia_letter','bamboo_path'}
         self.assertTrue(drawn.issubset(spec))
@@ -120,7 +120,7 @@ class PrintTests(unittest.TestCase):
                 self.assertEqual(by_id['owner']['binding'],'name')
                 self.assertEqual(by_id['character']['fallback'],'星光')
                 self.assertEqual(by_id['wordmark']['fallback'],'@ASTRA')
-                if style in drawn:
+                if style in drawn or 'finishes' in data:
                     app = studio.read_json(dest/'app-design.json')
                     for side in ('front', 'back'):
                         elements = app[side]['elements']
@@ -190,6 +190,10 @@ class PrintTests(unittest.TestCase):
             base, decor = face['motion']['parallaxLayers']
             self.assertEqual(base['source'], 'card')
             self.assertNotEqual(decor['id'], 'hero')
+            selected = studio.read_json(CATALOG)[design['templateId']].get('finishes')
+            if selected:
+                self.assertEqual(decor['effect']['id'], selected[side])
+                self.assertEqual(decor['effect']['params']['strength'], .83)
             self.assertEqual(decor['imageUrl'], urls[f'v2/{side}-layer-2.png'])
             elements = design[side]['elements']
             self.assertNotIn(decor['id'], [e['id'] for e in elements])

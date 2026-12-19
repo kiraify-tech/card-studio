@@ -2,7 +2,9 @@
 
 先读原文和原图。区分持卡人姓名、角色名、主要立绘和联系方式。半身截断的方向、脸的位置、需要保留的道具由看图确认。准备 UTF-8 的 `profile.json`，字段遵循 [App 约定](json-contract.md)。Windows 终端或重定向需要 UTF-8 时用 `python -X utf8`。用户给出的姓名、正文、联系方式和社交资料应在成图上逐项核对。联系方式较多时，把正面留给人物和署名。
 
-`grammars` 的 `styles` 列出可组合语法。`printLayouts` 另列[单图印刷构图](print-studio.md)，用 `print-card` 制作。
+`grammars` 的 `styles` 列出可组合语法，`compositions` 列出独立的 [34 种通用构图](compositions.md)。[上图下文](compositions.md#上图下文)使用 `--composition caption`，不加装饰刊头。下面的设计特征描述典型搭配，显式选定构图后沿用该构图的人物框和信息区。`printLayouts` 另列[单图印刷构图](print-studio.md)，用 `print-card` 制作。
+
+十四套通用语法中，新增的唱片封套、棱镜光谱、植物花窗和月下长卷支持[根据主题选版](optical-layouts.md)。
 
 从 Skill 目录运行以下命令。素材路径相对于输入资料，`--out` 指定新目录。以下用包内示例即可运行。
 
@@ -13,35 +15,49 @@ python scripts/card_studio.py compose --style hero_typography --profile assets/e
 
 | 用户想做的卡 | 语法 ID | 可观察的设计特征 |
 | --- | --- | --- |
-| 人物大字报 | hero_typography | 姓名大字位于立绘下方的图层，持卡人署名单独排版 |
-| 日系杂志 | japanese_editorial | 刊头双线、侧题签和非对称分栏 |
-| 甜美洛丽塔 | kawaii_lace | 蕾丝边、蝴蝶结和珍珠点列 |
-| 偶像应援 | idol_stage | 放射线、星群和舞台光色 |
-| 拼贴手账 | scrapbook | 相纸边、纸胶带和针脚线 |
-| 双人 CP | dual_character | 独立的两个人物图层、分区色块和共享标题 |
-| Neo-Y2K | neo_y2k | 银紫镀铬光环、果冻渐变贴片与轻盈的角色题签 |
-| Digital Maximalism | digital_maximalism | 叠放浏览器窗、像素贴纸、高饱和撞色和重复角色字 |
-| Cybercore | cybercore | 深石墨底、青绿终端网格、直角扫描框和紧凑信息区 |
-| Acid Graphics | acid_graphics | 酸性荧光底、黑色环线、斜纹警示和粗体标题 |
+| 人物大字报 | hero_typography | 网点色块叠放背景大字和人物，另排清晰署名。反面用圆章和短条码 |
+| 日系杂志 | japanese_editorial | 双线刊头、细框肖像和朱红圆点，反面分栏阅读 |
+| 甜美洛丽塔 | kawaii_lace | 珍珠点列与蝴蝶结围绕头像，反面用双细边和居中短句 |
+| 偶像应援 | idol_stage | 放射舞台衬托动作，反面变成带虚线的票根 |
+| 拼贴手账 | scrapbook | 倾斜相纸、胶带与针脚线，反面做明信片 |
+| 双人 CP | dual_character | 横版双拱窗，竖版错位双像。共享标题独占浅色区域 |
+| Neo-Y2K | neo_y2k | 银紫星环与渐变贴片，反面使用小型轨道徽记 |
+| 数字极繁 | digital_maximalism | 撞色像素窗口，姓名和资料各有独立窗口 |
+| Cybercore | cybercore | 深石墨底、终端网格、扫描框与反面小雷达 |
+| 酸性平面 | acid_graphics | 荧光底、偏心环线与粗体标题，反面用票根 |
+| 唱片封套 | vinyl_sleeve | 黑胶沟纹与声波，反面放缩小的唱片 |
+| 棱镜光谱 | prismatic_light | 扇形光束衬托伸展的轮廓，反面保留光谱 |
+| 植物花窗 | botanical_window | 金边拱窗、花枝与圆形背光，反面留花朵与双细框 |
+| 月下长卷 | moonlit_scroll | 朱月与分层山形，修长的竖版人物侧排题字，反面用山景邮票 |
 
-四套数字风格都支持横竖版，从 `grammars --style acid_graphics` 等命令查看可用构图。用 `--density rich` 看完整装饰，用 `--density sparse` 评估人物和文案较密时的版式。角色字、窗框、扫描线、渐变和贴纸图形都可独立编辑。
+**对照新版与旧版**
+
+```bash
+python scripts/card_studio.py compose --profile assets/examples/sketchbook/midnight_cat.json --style vinyl_sleeve --density rich --out vinyl-new
+python scripts/card_studio.py compose --profile assets/examples/sketchbook/midnight_cat.json --style vinyl_sleeve --density rich --classic --out vinyl-classic
+```
+
+- 加 `--orientation portrait` 对照竖版。制作双人卡时提供两张独立人物图，例如使用 `camellia_letter.json` 和 `--partner midnight_cat.png`。
+- `edition` 定义图形主题、刊头、色板和反面布局。可用 `--masthead "深夜电台"` 替换装饰刊头。刊头不承载姓名和联系资料。精简密度会省去部分装饰，票根的条纹仅作图形，扫码请另加 `--qr`。
+- 正面与反面独立选择。使用通用构图时，正面 `parameters.composition` 记录实际选中的构图 ID。先检查 `fit-report.json` 的 `candidates`，选中行的正面 `parameters.strategy` 或反面 `parameters.layout` 为 `edition` 时采用新版。文本过长、缺少所需人物、反面另有配图或二维码空间不足时，求解器会尝试其他可读布局。回退后复核装饰刊头。
+- `--composition` 和 `--back-layout` 分别锁定正面构图和反面策略，`--composition edition` 可复现上一版预设。自定义 `decoration.parameters` 时使用原语排版。用 `--classic` 可同时还原旧策略与色板。任一面都不能通过检查时保留错误报告，不以错误样张做对照。
 
 **输入与构图**
 
 - 立绘使用 `frontImageUrl`，头像可用 `avatar`。`--partner path/to/second.png` 指定第二个人物，背面配图用 `backImageUrl`。没有立绘时可制作文字卡。远程图片先通过 `assetMap` 提供本地副本。编译器把实际使用的图片复制到交付目录，去除透明空边，并在 IR 中记录原尺寸和裁边范围。
 - `--character-name "角色名"` 给装饰字指定内容。持卡人姓名仍从 `name` 读取；与署名不同的角色全名也进入背面信息层。双人设计可提供共享标题。
-- 用 `--orientation portrait` 生成竖卡。`--composition left_anchor` 可锁定当前语法支持的构图，`--subject-scale 0.85` 按可用人物框缩放。`--density sparse|medium|rich` 控制装饰组数量。`--typography` 和 `--back-layout` 接受 `grammars` 列出的 ID。
+- 用 `--orientation portrait` 生成竖卡。`--composition left_folio` 可让不同语法沿用同一构图，`--subject-scale 0.85` 按可用人物框缩放。`--density sparse|medium|rich` 控制装饰组数量。`--typography` 和 `--back-layout` 接受 `grammars` 列出的 ID。
 - `--subject-anchor auto` 根据透明立绘下缘的连续实色横切口判断贴底。用 `bottom` 明确要求贴底，用 `frame` 采用构图框原有位置。模板中的内嵌头像也保留其构图框。打开预览确认人物姿态与检测结果一致。
 - 源图的 `sourceFraming` 记录疑似已截断的边和透明裁边坐标。要选用完整立绘时，先打开源图检查头顶、手脚和配件，再用 `--reject-source-cuts` 拦截边缘有连续实色的透明正面人物图。实底图的边界需要肉眼核对。改变取景或贴底只能摆放已有像素。
 - 自动配色先采用语法的明暗结构，再用角色代表色调整强调色和装饰区域。双人卡分别用两个角色的颜色调整左右分区。`fit-report.json` 对应的 `design-ir.json` 记录实际渲染色值，`palette` 记录匹配到的色库编号。指定 `--palette P037` 时直接使用该色板。二维码按需加 `--qr`，资料需提供真实的 `qrValue` 或 `shareUrl`。验收时用 OpenCV 从 340 像素宽的完整背面和高清缩略图解码并比对原值。
 
 **组合自己的语法**
 
-从 [人物大字报](../grammar/styles/hero_typography.json) 复制一份 JSON，用 `--grammar my-style.json` 代替 `--style`。同一份资料可以换构图、密度或色板，输出到不同目录比较。也可以自行调整下列八个维度。
+从 [人物大字报](../grammar/styles/hero_typography.json) 复制一份 JSON，用 `--grammar my-style.json` 代替 `--style`。同一份资料可以换构图、密度或色板，输出到不同目录比较。下表列出基础参数，`edition` 可在此基础上设置专属布局。
 
 | 维度 | 可编辑的规则 |
 | --- | --- |
-| 构图 | `composition` 按偏好列出候选，格线分割随人物宽高和实测文字改变 |
+| 构图 | 布局由 [compositions.json](../grammar/compositions.json) 定义。旧文件的 `composition` 属性仅为兼容原版策略保留 |
 | 层级 | `hierarchy` 为实际人物轮廓占比、标题字号和视觉重心评分。不同风格的重心与留白偏好见 [visuals.json](../grammar/visuals.json) |
 | 字体 | `typography` 指定标题与正文的字族、字重、字阶和字距 |
 | 配色 | `color` 指定缺少角色主题色时采用的色板 |

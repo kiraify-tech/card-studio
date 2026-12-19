@@ -4,6 +4,29 @@ All notable changes to Kiraify Card Studio are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [2.7.0-preview.4] - 2026-12-19
+
+### Added
+
+- Keep all front text below the picture with `--composition caption`.
+  Choose a signature, photo caption, crest or ticket, and adjust the image
+  share, divider and framing. Unpinned splits adapt to longer text.
+- Recognize soft lower edges on high-resolution waist portraits.
+- Choose from 34 shared front compositions independently of the 14 general
+  design grammars. Both orientations have dedicated frames. Use
+  `grammars --composition triptych` to inspect a layout, or
+  `compose --composition edition` to replay the previous preset.
+- Rework all 14 general grammars for landscape and portrait cards with editable
+  motifs, six reverse layouts and independent legibility checks for each face.
+  Customize display lettering with `--masthead` or compare with `--classic`.
+- Render normalized polygon vertices in portable proofs for layered scenery.
+- Choose compositions from a theme and subject geometry. Vinyl, prism, botanical
+  and moonlit designs bring each of the two catalogs to fourteen.
+- Assign holographic, glass, specular or depth blur effects to V2 artwork.
+  Check both tilted proofs and the unchanged, zero-tilt baseline.
+
 ## [2.6.0] - 2026-12-19
 
 ### Added
@@ -109,7 +132,8 @@ a brief, assets, or a reference image; export editable `json_card_v1` and PNGs
 for both sides. Local design, preview, and export work without a Kiraify
 account.
 
-[Unreleased]: https://github.com/kiraify-tech/card-studio/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/kiraify-tech/card-studio/compare/v2.7.0-preview.4...HEAD
+[2.7.0-preview.4]: https://github.com/kiraify-tech/card-studio/compare/v2.6.0...v2.7.0-preview.4
 [2.6.0]: https://github.com/kiraify-tech/card-studio/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/kiraify-tech/card-studio/compare/v2.4.1...v2.5.0
 [2.4.1]: https://github.com/kiraify-tech/card-studio/compare/v2.4.0...v2.4.1

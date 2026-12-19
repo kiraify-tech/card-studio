@@ -1,0 +1,49 @@
+{
+  "id": "moonlit_scroll",
+  "version": 1,
+  "name": "月下长卷",
+  "hierarchy": {
+    "subject": 0.37,
+    "readability": 0.36,
+    "balance": 0.16
+  },
+  "typography": "literary",
+  "color": "P037",
+  "material": "paper_fibre",
+  "decoration": {
+    "motif": "moon_terrace",
+    "optional": [
+      "stitched_rule",
+      "side_caption",
+      "shared_rule"
+    ],
+    "maxGroups": 4
+  },
+  "content": {
+    "backLayout": "editorial_profile",
+    "frontFields": [
+      "name",
+      "character",
+      "title"
+    ]
+  },
+  "constraints": {
+    "safeMargin": 0.052,
+    "gap": 0.025,
+    "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "landscape",
+    "masthead": "月下",
+    "reverse": "postcard",
+    "palette": {
+      "background": "#F8EBD3",
+      "reverse": "#F3E1C3",
+      "ink": "#3A2425",
+      "muted": "#5A3A34",
+      "accent": "#C43E29",
+      "panel": "#B69076",
+      "motif": "#875950"
+    }
+  }
+}

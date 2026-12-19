@@ -2,11 +2,6 @@
   "id": "idol_stage",
   "version": 1,
   "name": "偶像应援",
-  "composition": [
-    "right_anchor",
-    "center_stage",
-    "panoramic_header"
-  ],
   "hierarchy": {
     "subject": 0.55,
     "readability": 0.36,
@@ -35,5 +30,19 @@
     "safeMargin": 0.052,
     "gap": 0.025,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "marquee",
+    "masthead": "Encore!",
+    "reverse": "ticket",
+    "palette": {
+      "background": "#1D1033",
+      "reverse": "#26133C",
+      "ink": "#FFF7E0",
+      "muted": "#F1D5FF",
+      "accent": "#FFDB68",
+      "panel": "#60367D",
+      "motif": "#EF73AA"
+    }
   }
 }

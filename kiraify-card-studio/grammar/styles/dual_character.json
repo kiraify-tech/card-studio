@@ -2,10 +2,6 @@
   "id": "dual_character",
   "version": 1,
   "name": "双人 CP",
-  "composition": [
-    "paired_columns",
-    "paired_stage"
-  ],
   "hierarchy": {
     "subject": 0.55,
     "readability": 0.36,
@@ -35,5 +31,19 @@
     "safeMargin": 0.052,
     "gap": 0.025,
     "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "duet",
+    "masthead": "Duet",
+    "reverse": "split",
+    "palette": {
+      "background": "#FCF0E9",
+      "reverse": "#FBF0E9",
+      "ink": "#362437",
+      "muted": "#624158",
+      "accent": "#AD3553",
+      "panel": "#E7A7B7",
+      "motif": "#C88099"
+    }
   }
 }

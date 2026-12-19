@@ -1,0 +1,49 @@
+{
+  "id": "vinyl_sleeve",
+  "version": 1,
+  "name": "唱片封套",
+  "hierarchy": {
+    "subject": 0.37,
+    "readability": 0.36,
+    "balance": 0.16
+  },
+  "typography": "archive",
+  "color": "P037",
+  "material": "print_dots",
+  "decoration": {
+    "motif": "record_grooves",
+    "optional": [
+      "index_bars",
+      "masthead_rule",
+      "registration_cross"
+    ],
+    "maxGroups": 4
+  },
+  "content": {
+    "backLayout": "two_columns",
+    "frontFields": [
+      "name",
+      "character",
+      "title"
+    ]
+  },
+  "constraints": {
+    "safeMargin": 0.052,
+    "gap": 0.025,
+    "bodyTextMinContrast": 4.5
+  },
+  "edition": {
+    "motif": "vinyl",
+    "masthead": "Stereo",
+    "reverse": "column",
+    "palette": {
+      "background": "#FBE6CA",
+      "reverse": "#221F23",
+      "ink": "#2E2220",
+      "muted": "#55322C",
+      "accent": "#CD3622",
+      "panel": "#FA7840",
+      "motif": "#C48154"
+    }
+  }
+}

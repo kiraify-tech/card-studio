@@ -44,11 +44,24 @@ python3 -m venv .venv
 
 On Windows, use `.venv\Scripts\python.exe` for commands that invoke Python from the virtual environment. The output includes a front image, a back image, a combined preview, and a layout report.
 
+## Place text below the illustration
+
+Pair any of [34 front layouts](kiraify-card-studio/references/compositions.md) with any of 14 design grammars. Use `--composition caption` to choose automatically among four layouts that keep all front text below the illustration.
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py compose \
+  --profile kiraify-card-studio/assets/examples/sketchbook/skate_notes.json \
+  --orientation portrait --style scrapbook --composition photo_caption \
+  --image-share 70% --divider wave --framing breakout --out output/photo-wave
+```
+
 ## Try a hand-drawn card
+
+[Choose a layout and layer finishes](kiraify-card-studio/references/optical-layouts.md)
 
 ![Six hand-drawn example cards](examples/sketchbook.png)
 
-The Skill includes ten two-sided print layouts and six fictional characters created with ImageGen. After installing the dependencies above, run these commands from the repository root.
+The Skill includes fourteen two-sided print layouts and six fictional characters created with ImageGen. After installing the dependencies above, run these commands from the repository root.
 
 ```sh
 .venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide
