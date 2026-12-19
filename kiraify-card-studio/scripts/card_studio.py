@@ -568,6 +568,11 @@ def element_layer(e, profile, base, scale, issues, findings=None, qr_geometry=No
     return out
 
 
+def layer_origin(e, layer, scale):
+    return (round((e['x'] + e['w'] / 2) * scale - layer.width / 2),
+            round((e['y'] + e['h'] / 2) * scale - layer.height / 2))
+
+
 def render_scene(scene, profile, base, width, issues, findings=None, rules=None):
     from PIL import Image, ImageDraw
     rules = rules or {}
@@ -611,8 +616,7 @@ def render_scene(scene, profile, base, width, issues, findings=None, rules=None)
         for e in sorted(scene['elements'], key=lambda v: v.get('zIndex', 0)):
             qr_geometry = {}
             layer = element_layer(e, profile, base, scale, issues, findings, qr_geometry)
-            x = round((e['x'] + e['w'] / 2) * scale - layer.width / 2)
-            y = round((e['y'] + e['h'] / 2) * scale - layer.height / 2)
+            x, y = layer_origin(e, layer, scale)
             if review is not None:
                 decorative = not e.get('binding') and e['type'] == 'text' and e['id'] in rules.get('decorativeText', ())
                 review.observe(e, layer, x, y, out, decorative)
@@ -787,6 +791,28 @@ def main(argv=None):
     font_download.add_argument('families', nargs='+')
     from grammar_engine import add_commands
     add_commands(sub)
+    from card_materials import add_commands as add_material_commands
+    add_material_commands(sub)
+    prints = sub.add_parser('print-card', help='compose a two-sided print layout and verify its V2 draft')
+    prints.add_argument('--style', choices=read_json(ROOT/'grammar/print-layouts.json'), required=True)
+    prints.add_argument('--profile', required=True)
+    prints.add_argument('--character-name', required=True)
+    prints.add_argument('--wordmark', required=True)
+    prints.add_argument('--portrait-box', nargs=4, type=int, metavar=('LEFT','TOP','RIGHT','BOTTOM'))
+    prints.add_argument('--detail-box', nargs=4, type=int, metavar=('LEFT','TOP','RIGHT','BOTTOM'))
+    prints.add_argument('--credit', help='artist and source URL, for the local manifest')
+    prints.add_argument('--out', required=True)
+    example = sub.add_parser('print-example', help='rebuild an included illustrated card offline')
+    example.add_argument('--style', choices=read_json(ROOT/'assets/examples/sketchbook/catalog.json'), required=True)
+    example.add_argument('--out', required=True)
+    draft = sub.add_parser('print-draft', help='prepare a private hand-drawn template without uploading')
+    draft.add_argument('folder', help='print-card output directory')
+    draft.add_argument('--urls', help='JSON mapping local asset names and preview slots to uploaded HTTPS URLs')
+    draft.add_argument('--out', required=True)
+    sheet = sub.add_parser('print-sheet', help='compare print-card drafts as one two-sided PNG sheet')
+    sheet.add_argument('folders', nargs='+')
+    sheet.add_argument('--title', default='分层名片构图对照')
+    sheet.add_argument('--out', required=True)
     check = sub.add_parser('validate')
     check.add_argument('json')
     patch = sub.add_parser('patch', help='patch named elements of a single card')
@@ -801,6 +827,11 @@ def main(argv=None):
     draw.add_argument('--ir', help='design-ir.json for a grammar-generated card')
     draw.add_argument('--width', type=int, default=1360)
     draw.add_argument('--strict', action='store_true', help='return failure when visual layout findings are present')
+    layers = sub.add_parser('layers', help='export and re-open a V2 .kiraify draft from one editable design')
+    layers.add_argument('json')
+    layers.add_argument('--profile')
+    layers.add_argument('--plan', help='per-face mapping of artwork element IDs to positive depths')
+    layers.add_argument('--out', required=True, help='new or empty output directory')
     arrange = sub.add_parser('arrange', help='align selected layers and resolve collisions with subjects and QR codes')
     arrange.add_argument('json')
     arrange.add_argument('--out', required=True)
@@ -831,6 +862,18 @@ def main(argv=None):
         elif args.command in ('font-sources', 'fetch-fonts'):
             from card_fonts import fetch_fonts, list_sources
             result = list_sources() if args.command == 'font-sources' else fetch_fonts(args.families)
+        elif args.command == 'materials':
+            from card_materials import run_command
+            result = run_command(args)
+        elif args.command == 'print-card':
+            from print_cards import run_command
+            result = run_command(args)
+        elif args.command in ('print-example', 'print-draft'):
+            from print_templates import run_command
+            result = run_command(args)
+        elif args.command == 'print-sheet':
+            from print_cards import proof_sheet
+            result = proof_sheet(args)
         elif args.command == 'doctor':
             from importlib.metadata import PackageNotFoundError, version
             from importlib.util import find_spec
@@ -856,6 +899,8 @@ def main(argv=None):
                       'faceDetectors': list(face_detectors()), 'grammarValidator': find_spec('jsonschema') is not None,
                       'fonts': [p.name for p in (ROOT / 'assets/fonts').glob('*.ttf')],
                       'imageGeneration': 'provided by host conversation tools; not by this script'}
+            if not result['faceDetectors']:
+                result['warnings'] = ['Face detection unavailable. Install scripts/requirements.txt or mark face regions manually.']
         elif args.command == 'validate':
             result = validate(read_json(args.json))
         elif args.command == 'patch':
@@ -870,6 +915,10 @@ def main(argv=None):
             result = render(args.json, args.out, read_json(args.profile) if args.profile else None, args.width,
                             read_json(args.rules) if args.rules else None, read_json(args.ir) if args.ir else None,
                             strict=args.strict)
+        elif args.command == 'layers':
+            from card_layers import export_layers
+            result = export_layers(args.json, args.out, read_json(args.profile) if args.profile else {},
+                                   read_json(args.plan) if args.plan else {})
         elif args.command == 'arrange':
             from card_layout import arrange_design
             paths = [Path(v).resolve() for v in (args.json, args.profile, args.rules, args.ir, args.out, args.report) if v]

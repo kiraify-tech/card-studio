@@ -1,6 +1,6 @@
 ---
 name: kiraify-card-studio
-description: 免费制作、复刻和修改可编辑的 Kiraify 双面名片。支持 Neo-Y2K、Digital Maximalism、Cybercore 和 Acid Graphics 等设计语法，输出 json_card_v1、PNG 和排版诊断。连接 Kiraify 后可提交名片导入草稿。
+description: 免费制作、复刻和修改可编辑的 Kiraify 双面名片。支持设计语法、素材处理、手绘角色、可换图印刷模板与分层校样，可输出 json_card_v1、PNG 和 V2 视差草稿。连接 Kiraify 后可提交名片导入草稿。
 license: Apache-2.0
 ---
 
@@ -23,11 +23,13 @@ license: Apache-2.0
 
 - **全新制作**：先从需求中提取人物、姓名、文案、场景与素材，按[设计语法](references/design-grammar.md)选组合并运行 `compose`。用户点名预设或希望混搭已有正反面时，按[模板与排版](references/design-system.md)使用 22 套预设。自定义尺寸沿用自由设计流程。信息不完整时用明确的示例文案，不捏造用户的电话、公司或网址。
 - **上传图复刻**：用户图是布局和文字的依据。读 [references/reconstruction.md](references/reconstruction.md)，先看图、裁正卡面，再重建图层。只有一面时，把补充设计的背面记作 `inferred`，不能声称复刻了未提供的背面。
-- **参考图改编**：保留用户指定的风格，替换内容；记录哪些是参考、哪些是新创作。
+- **参考图改编或分层设计**　读[分层设计与校样](references/layered-design.md)，区分参考元素和新创作内容，安排可编辑文字与独立图层。
+- **同图多款或印刷效果**　读[素材处理与印刷构图](references/print-studio.md)。用 `materials` 比较素材效果，`print-card` 从一张透明立绘生成双面稿，`print-sheet` 对照多款。
+- **手绘示例与模板草稿**　读[示例与提交校验](references/print-release.md)。`print-example` 可复现六款随包示例。`print-draft` 离线准备可换图底稿和视差前景。
 - **继续修改**：以最近一次 `design.json` 为源。绑定内容优先更新 `profile.json`，坐标、字样或取景通过元素 ID 局部修改，命令见[修改已有名片](references/editing.md#修改已有名片)。单面修改保持另一面的 JSON 完全一致。
 - **原图保真卡**：仅当用户要完整原图而不要求文字可编辑时，用 `photoFace: true`、`backgroundImageUrl` 和空 `elements`。不要用这个模式冒充可编辑复刻。
 
-先读 [references/json-contract.md](references/json-contract.md)，按 App 现有 `json_card_v1` 输出，不发明新的画布协议。`assets/examples/minimal.json` 是可运行示例，可作为结构参考，不要把示例样式固定为所有名片的风格。
+先读 [references/json-contract.md](references/json-contract.md)，以 `json_card_v1` 保存可编辑源稿。用户需要 V2 视差或 `.kiraify` 时，用 `layers` 另行导出，复核底稿、缩略图和左右倾斜效果。`assets/examples/minimal.json` 是可运行示例，可作为结构参考，不要把示例样式固定为所有名片的风格。
 
 ## 制作要点
 

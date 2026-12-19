@@ -89,3 +89,9 @@ App 还支持 `craft`、统一 `shape.geometry/fill/border`、图像缩放裁切
 图片显示值写 `profile.json` 或元素 `fallback`，不要在样式里发明 `url/src`。不要把整张参考卡作为底图后又叠加一遍同样的姓名和联系方式。
 
 多张模板可用 `{ "batchId": "...", "items": [{"templateKey": "...", "design": { ... }}] }`，渲染器支持逐项输出。此包装用于批次交付，导入单卡时取内部完整 design 对象。平台模板上传流程沿用项目原有 `business-card-image-template-parser`，不默认发布。
+
+## V2 与可换图模板
+
+`design.json` 保留 `json_card_v1` 的完整正反面。用 [layers](layered-design.md) 导出 `.kiraify`，在视差校样中核对移动图层和固定文字。只有生成本地 V2 文件时，才将已经处理的人物作为独立移动图层烘焙进草稿。
+
+手绘模板另有 `app-design.json`。正反面各有一个绑定 `frontImageUrl` 的人物层，`style.printEffect` 按面指定取景和效果。用 [print-draft](print-release.md) 生成模板时，人物保留在可换图底层，装饰按原景深独立移动。上传后的示例文件名必须同时写入图层和 `element_schema` 的 `sampleFile`。

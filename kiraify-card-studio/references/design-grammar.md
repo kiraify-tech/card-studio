@@ -2,6 +2,8 @@
 
 先读原文和原图。区分持卡人姓名、角色名、主要立绘和联系方式。半身截断的方向、脸的位置、需要保留的道具由看图确认。准备 UTF-8 的 `profile.json`，字段遵循 [App 约定](json-contract.md)。Windows 终端或重定向需要 UTF-8 时用 `python -X utf8`。用户给出的姓名、正文、联系方式和社交资料应在成图上逐项核对。联系方式较多时，把正面留给人物和署名。
 
+`grammars` 的 `styles` 列出可组合语法。`printLayouts` 另列[单图印刷构图](print-studio.md)，用 `print-card` 制作。
+
 从 Skill 目录运行以下命令。素材路径相对于输入资料，`--out` 指定新目录。以下用包内示例即可运行。
 
 ```bash

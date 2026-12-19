@@ -1,6 +1,6 @@
 [project]
 name = "kiraify-card-studio"
-version = "2.4.1"
+version = "2.6.0"
 description = "Open-source Agent Skill for designing, recreating and editing two-sided Kiraify business cards."
 requires-python = ">=3.9"
 license = "Apache-2.0"

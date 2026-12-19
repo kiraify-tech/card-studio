@@ -44,6 +44,21 @@ python3 -m venv .venv
 
 On Windows, use `.venv\Scripts\python.exe` for commands that invoke Python from the virtual environment. The output includes a front image, a back image, a combined preview, and a layout report.
 
+## Try a hand-drawn card
+
+![Six hand-drawn example cards](examples/sketchbook.png)
+
+The Skill includes ten two-sided print layouts and six fictional characters created with ImageGen. After installing the dependencies above, run these commands from the repository root.
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-draft output/tide --out output/tide-plan.json
+```
+
+Open `output/tide/v2/proof.png` to check the layers. The second command writes a local plan for a replaceable portrait on both sides. Neither command uploads anything.
+
+[Example catalog](kiraify-card-studio/references/print-release.md) · [Print layouts](kiraify-card-studio/references/print-studio.md)
+
 ## Contribute
 
 - Share design ideas and feedback in [Discussions](https://github.com/kiraify-tech/card-studio/discussions).

@@ -77,6 +77,9 @@ def face_detectors():
         import cv2
     except ImportError:
         return {}
+    # Some OpenCV builds expose QR decoding without the cascade API.
+    if not hasattr(cv2, 'CascadeClassifier'):
+        return {}
     paths = {'portrait': Path(cv2.data.haarcascades) / 'haarcascade_frontalface_default.xml',
              'illustration': Path(__file__).resolve().parents[1] / 'assets/vendor/lbpcascade_animeface.xml'}
     models = {key: cv2.CascadeClassifier(str(path)) for key, path in paths.items()}

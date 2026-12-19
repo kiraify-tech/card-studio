@@ -44,6 +44,21 @@ python3 -m venv .venv
 
 Windows では仮想環境の Python として `.venv\Scripts\python.exe` を使います。表面、裏面、両面を並べたプレビュー、レイアウトレポートが生成されます。
 
+## 手描き風の名刺を試す
+
+![手描き風の名刺の作例 6 点](examples/sketchbook.png)
+
+両面印刷用のレイアウト 10 種と ImageGen で作成した架空のキャラクター 6 人を同梱しています。依存パッケージをインストールし、リポジトリのルートで以下を実行します。
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-draft output/tide --out output/tide-plan.json
+```
+
+`output/tide/v2/proof.png` でレイヤーの仕上がりを確認できます。2 番目のコマンドは、両面の人物画像を一度に差し替えられるテンプレートの下書きを保存します。いずれもファイルをアップロードしません。
+
+[作例一覧](kiraify-card-studio/references/print-release.md) · [印刷レイアウト](kiraify-card-studio/references/print-studio.md)
+
 ## コントリビューション
 
 - 名刺のスタイルやテンプレート、使い勝手については [Discussions](https://github.com/kiraify-tech/card-studio/discussions) で話し合えます。

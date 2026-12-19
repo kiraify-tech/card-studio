@@ -274,9 +274,13 @@ def compose(args, grammar, modules, primitives, stage, dest):
 def run_command(args):
     modules, primitives = (read_json(GRAMMAR/f) for f in ('modules.json', 'primitives.json'))
     if args.command == 'grammars':
+        prints = read_json(GRAMMAR/'print-layouts.json')
         if args.style:
+            if args.style in prints:
+                return {'command': 'print-card', 'style': args.style, **prints[args.style]}
             return load_style(args.style)
         return {'styles': {s.stem: read_json(s)['name'] for s in sorted((GRAMMAR/'styles').glob('*.json'))},
+                'printLayouts': prints,
                 **{k: list(v) for k, v in modules.items()}, 'primitives': list(primitives)}
     grammar = read_json(args.grammar) if args.grammar else load_style(
         args.style or ('dual_character' if args.partner else 'hero_typography'))

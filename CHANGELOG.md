@@ -4,6 +4,26 @@ All notable changes to Kiraify Card Studio are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-19
+
+### Added
+
+- Export editable designs as V2 `.kiraify` drafts with `layers`. Inspect the base,
+  thumbnail and tilted views, and check the zero-tilt render against the source.
+- Use `materials`, `print-card` and `print-sheet` to compare seven print
+  treatments and ten two-sided compositions from one transparent illustration.
+- Rebuild six illustrated examples offline with `print-example`. The package
+  includes the fictional characters, crop settings and sample profiles.
+- Prepare private template payloads with `print-draft`. Both faces share one
+  replaceable image. Foreground decorations move independently, and the final
+  sample filenames are synchronized with the editable fields.
+
+### Fixed
+
+- Run the portable renderer test matrix on Ubuntu 24.04, which provides a
+  Python 3.9 build. Keep Python 3.11 and 3.13 coverage.
+- Handle OpenCV installations without cascade support in face detection.
+
 ## [2.5.0] - 2026-12-05
 
 ### Added
@@ -89,7 +109,8 @@ a brief, assets, or a reference image; export editable `json_card_v1` and PNGs
 for both sides. Local design, preview, and export work without a Kiraify
 account.
 
-[Unreleased]: https://github.com/kiraify-tech/card-studio/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/kiraify-tech/card-studio/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/kiraify-tech/card-studio/compare/v2.5.0...v2.6.0
 [2.5.0]: https://github.com/kiraify-tech/card-studio/compare/v2.4.1...v2.5.0
 [2.4.1]: https://github.com/kiraify-tech/card-studio/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/kiraify-tech/card-studio/releases/tag/v2.4.0

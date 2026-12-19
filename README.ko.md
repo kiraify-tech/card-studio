@@ -44,6 +44,21 @@ python3 -m venv .venv
 
 Windows에서는 가상 환경의 Python 명령에 `.venv\Scripts\python.exe`를 사용합니다. 앞면, 뒷면, 양면 미리보기, 레이아웃 보고서가 생성됩니다.
 
+## 손그림 명함 만들기
+
+![손그림 명함 예시 여섯 가지](examples/sketchbook.png)
+
+양면 인쇄 레이아웃 10종과 ImageGen으로 만든 가상 인물 6명이 포함되어 있습니다. 위의 안내에 따라 의존성을 설치한 후 저장소 루트에서 다음 명령을 실행하세요.
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-draft output/tide --out output/tide-plan.json
+```
+
+`output/tide/v2/proof.png`에서 레이어를 확인하세요. 두 번째 명령은 앞뒷면의 인물을 한 번에 교체할 수 있는 템플릿 초안을 저장합니다. 두 명령 모두 파일을 업로드하지 않습니다.
+
+[예시 목록](kiraify-card-studio/references/print-release.md) · [인쇄 레이아웃](kiraify-card-studio/references/print-studio.md)
+
 ## 함께 만들기
 
 - [Discussions](https://github.com/kiraify-tech/card-studio/discussions)에서 명함 스타일, 템플릿, 사용 경험을 이야기할 수 있습니다.

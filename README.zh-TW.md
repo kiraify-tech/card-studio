@@ -44,6 +44,21 @@ python3 -m venv .venv
 
 Windows 請使用 `.venv\Scripts\python.exe` 執行相應的 Python 指令。輸出包含正面、背面、並排預覽與版面報告。
 
+## 試做手繪名片
+
+![六款手繪名片範例](examples/sketchbook.png)
+
+套件提供十款雙面印刷構圖與六位由 ImageGen 生成的虛構角色。依照上文安裝相依套件後，在儲存庫根目錄執行以下指令。
+
+```sh
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-example --style tide_journal --out output/tide
+.venv/bin/python kiraify-card-studio/scripts/card_studio.py print-draft output/tide --out output/tide-plan.json
+```
+
+開啟 `output/tide/v2/proof.png` 查看分層校樣。第二個指令會建立正反面同步換圖的本機範本計畫。兩個指令都不會上傳檔案。
+
+[範例目錄](kiraify-card-studio/references/print-release.md) · [印刷構圖](kiraify-card-studio/references/print-studio.md)
+
 ## 參與共創
 
 - 在 [Discussions](https://github.com/kiraify-tech/card-studio/discussions) 討論名片風格、範本及使用體驗。
